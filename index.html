@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#140d20">
 <title>إلى شوشو ♡</title>
+
 <style>
 :root {
   --pink:#ff8fbd;
@@ -15,144 +16,237 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0; min-height:100vh; padding:22px;
-  display:grid; place-items:center; overflow-x:hidden;
-  color:var(--text); font-family:Tahoma,Arial,sans-serif;
+  margin:0;min-height:100vh;padding:22px;
+  display:grid;place-items:center;overflow-x:hidden;
+  color:var(--text);font-family:Tahoma,Arial,sans-serif;
   background:
-    radial-gradient(circle at 15% 15%,#57264c66,transparent 32%),
-    radial-gradient(circle at 85% 85%,#42266a66,transparent 35%),
-    linear-gradient(145deg,#100b1b,#211027 55%,#100b1b);
-}
-body:before,body:after{
-  content:""; position:fixed; width:240px;height:240px;border-radius:50%;
-  filter:blur(85px);opacity:.18;pointer-events:none;z-index:-1;
-}
-body:before{background:#ff4f9a;top:-80px;right:-70px}
-body:after{background:#9360ff;bottom:-90px;left:-70px}
-body{
-  background-image:
     radial-gradient(circle at 15% 15%,#57264c66,transparent 32%),
     radial-gradient(circle at 85% 85%,#42266a66,transparent 35%),
     radial-gradient(circle at 50% 0%,#63315b22,transparent 45%),
     linear-gradient(145deg,#100b1b,#211027 55%,#100b1b);
 }
-.stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+body:before,body:after{
+  content:"";position:fixed;width:240px;height:240px;
+  border-radius:50%;filter:blur(85px);opacity:.18;
+  pointer-events:none;z-index:-1;
+}
+body:before{background:#ff4f9a;top:-80px;right:-70px}
+body:after{background:#9360ff;bottom:-90px;left:-70px}
+
+.stars,.hearts{
+  position:fixed;inset:0;overflow:hidden;
+  pointer-events:none;z-index:-1
+}
 .star{
   position:absolute;width:3px;height:3px;border-radius:50%;
   background:#ffe5f2;box-shadow:0 0 9px 2px #ffc2df88;
   animation:twinkle 2.8s ease-in-out infinite alternate;
 }
-@keyframes twinkle{from{opacity:.15;transform:scale(.65)}to{opacity:.95;transform:scale(1.35)}}
+@keyframes twinkle{
+  from{opacity:.15;transform:scale(.65)}
+  to{opacity:.95;transform:scale(1.35)}
+}
 .sparkle{
-  position:fixed;z-index:5;pointer-events:none;color:#ffd5e9;
-  text-shadow:0 0 10px #ff8fbd,0 0 20px #c88cff;
+  position:fixed;z-index:5;pointer-events:none;
+  color:#ffd5e9;text-shadow:0 0 10px #ff8fbd,0 0 20px #c88cff;
   animation:sparkleOut 1.25s ease-out forwards;
 }
 @keyframes sparkleOut{
-  0%{opacity:0;transform:translateY(8px) scale(.4) rotate(0)}
+  0%{opacity:0;transform:translateY(8px) scale(.4)}
   20%{opacity:1}
   100%{opacity:0;transform:translateY(-34px) scale(1.5) rotate(90deg)}
 }
 .shell{
-  width:min(100%,690px); min-height:610px; position:relative;
-  padding:clamp(22px,5vw,42px); border:1px solid #ffffff24;
-  border-radius:30px; background:#ffffff0d; backdrop-filter:blur(16px);
+  width:min(100%,690px);min-height:610px;position:relative;
+  padding:clamp(22px,5vw,42px);
+  border:1px solid #ffffff24;border-radius:30px;
+  background:#ffffff0d;backdrop-filter:blur(16px);
   box-shadow:0 24px 90px #0007,0 0 45px #ff4f9a12;
   overflow:hidden;
 }
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
-.brand{color:var(--pink);font-size:14px;letter-spacing:.5px}
-.counter{font-size:12px;color:#d9b8cf;border:1px solid #ffffff20;border-radius:30px;padding:7px 12px}
+.topline{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:25px
+}
+.brand{color:var(--pink);font-size:14px}
+.counter{
+  font-size:12px;color:#d9b8cf;
+  border:1px solid #ffffff20;border-radius:30px;padding:7px 12px
+}
 .page{display:none;animation:enter .45s ease both}
 .page.active{display:block}
-@keyframes enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-.page.active h1,
-.page.active h2,
-.page.active p,
-.page.active .quote {
-  opacity: 0;
-  animation: textReveal .65s ease forwards;
+@keyframes enter{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
 }
-.page.active h1 { animation-delay: .12s; }
-.page.active h2 { animation-delay: .22s; }
-.page.active p:nth-of-type(1) { animation-delay: .25s; }
-.page.active p:nth-of-type(2) { animation-delay: .55s; }
-.page.active p:nth-of-type(3) { animation-delay: .85s; }
-.page.active p:nth-of-type(4) { animation-delay: 1.15s; }
-.page.active p:nth-of-type(5) { animation-delay: 1.45s; }
-.page.active p:nth-of-type(6) { animation-delay: 1.75s; }
-.page.active p:nth-of-type(7) { animation-delay: 2.05s; }
-.page.active .quote { animation-delay: 2.25s; }
-@keyframes textReveal {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+.page.active h1,.page.active h2,.page.active p,.page.active .quote{
+  opacity:0;animation:textReveal .65s ease forwards
 }
-.symbol{font-size:58px;line-height:1.3;margin:5px 0 12px;filter:drop-shadow(0 0 18px #ff75b577)}
+.page.active h1{animation-delay:.12s}
+.page.active h2{animation-delay:.22s}
+.page.active p:nth-of-type(1){animation-delay:.25s}
+.page.active p:nth-of-type(2){animation-delay:.55s}
+.page.active p:nth-of-type(3){animation-delay:.85s}
+.page.active p:nth-of-type(4){animation-delay:1.15s}
+.page.active p:nth-of-type(5){animation-delay:1.45s}
+.page.active p:nth-of-type(6){animation-delay:1.75s}
+.page.active p:nth-of-type(7){animation-delay:2.05s}
+.page.active .quote{animation-delay:2.25s}
+@keyframes textReveal{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.symbol{
+  font-size:58px;line-height:1.3;margin:5px 0 12px;
+  filter:drop-shadow(0 0 18px #ff75b577)
+}
 h1{font-size:clamp(27px,6vw,38px);color:#ffacd0;margin:8px 0 18px}
 h2{color:#ffc0da;font-size:21px;margin:0 0 15px}
 p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
 .lead{font-size:17px;color:#fff0f7}
-.rule{height:1px;background:linear-gradient(90deg,transparent,#ffffff35,transparent);margin:22px 0}
-.navgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
-.navbtn,.backbtn,.nextbtn{
-  border:1px solid #ffffff20;border-radius:16px;padding:15px 12px;
-  color:white;font:inherit;font-size:15px;cursor:pointer;transition:.22s;
+.rule{
+  height:1px;background:linear-gradient(90deg,transparent,#ffffff35,transparent);
+  margin:22px 0
 }
-.navbtn{background:linear-gradient(135deg,#ff559b,#9854d7);box-shadow:0 8px 22px #b43e8222;position:relative;overflow:hidden}
+.navgrid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;margin-top:26px
+}
+.navbtn,.backbtn,.nextbtn{
+  border:1px solid #ffffff20;border-radius:16px;
+  padding:15px 12px;color:white;font:inherit;
+  font-size:15px;cursor:pointer;transition:.22s
+}
+.navbtn{
+  background:linear-gradient(135deg,#ff559b,#9854d7);
+  box-shadow:0 8px 22px #b43e8222;
+  position:relative;overflow:hidden
+}
 .navbtn:after{
-  content:"";position:absolute;top:-80%;left:-45%;width:28%;height:260%;
-  background:#ffffff30;transform:rotate(25deg);transition:left .65s ease;
+  content:"";position:absolute;top:-80%;left:-45%;
+  width:28%;height:260%;background:#ffffff30;
+  transform:rotate(25deg);transition:left .65s ease
 }
 .navbtn:hover:after{left:130%}
 .navbtn:hover,.nextbtn:hover{transform:translateY(-3px);filter:brightness(1.1)}
 .backbtn{background:#ffffff10;width:100%;margin-top:25px}
 .nextbtn{background:linear-gradient(135deg,#ff559b,#9854d7);margin-top:8px}
-.message-form{margin-top:20px}
-.message-form label{display:block;color:#ffe0ed;margin:0 0 9px;font-size:15px}
-.message-form textarea{
-  width:100%;min-height:150px;resize:vertical;padding:15px;
-  border:1px solid #ffacd044;border-radius:16px;outline:none;
-  background:#ffffff0d;color:#fff4fa;font:inherit;font-size:15px;line-height:1.9;
-}
-.message-form textarea::placeholder{color:#d9b8cf99}
-.message-form textarea:focus{border-color:#ff8fbd;box-shadow:0 0 0 3px #ff8fbd1c}
-.message-form button{width:100%}
-.form-hint{font-size:12px;color:#d9b8cf;text-align:center;margin-top:12px}
-.duration-intro{text-align:center;color:#f6dce9;margin-bottom:20px}
-.duration-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:24px 0}
-.duration-unit{padding:16px 7px;border-radius:16px;background:#ffffff10;border:1px solid #ffacd033;text-align:center}
-.duration-number{display:block;font-size:clamp(23px,6vw,34px);font-weight:bold;color:#ffacd0;font-variant-numeric:tabular-nums}
-.duration-label{display:block;margin-top:7px;font-size:12px;color:#e7cddd}
-.duration-note{text-align:center;font-size:13px;color:#d9b8cf}
-@media(max-width:420px){.duration-grid{gap:6px}.duration-unit{padding:13px 4px}.duration-label{font-size:11px}}
 .quote{
   margin:22px 0 5px;padding:18px;border-radius:18px;
   background:#ff75b514;border:1px solid #ff9bc933;
-  color:#ffe0ed;font-size:17px;line-height:2;font-weight:bold;
+  color:#ffe0ed;font-size:17px;line-height:2;font-weight:bold
 }
 .footer{margin-top:30px;text-align:center;color:#cda9c2;font-size:12px}
-.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
-.float-heart{position:absolute;bottom:-35px;color:#ff8fbd88;animation:rise linear forwards}
-@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+
+.message-form{margin-top:20px}
+.message-form label{
+  display:block;color:#ffe0ed;margin:0 0 9px;font-size:15px
+}
+.message-form textarea{
+  width:100%;min-height:150px;resize:vertical;padding:15px;
+  border:1px solid #ffacd044;border-radius:16px;outline:none;
+  background:#ffffff0d;color:#fff4fa;
+  font:inherit;font-size:15px;line-height:1.9
+}
+.message-form textarea::placeholder{color:#d9b8cf99}
+.message-form textarea:focus{
+  border-color:#ff8fbd;box-shadow:0 0 0 3px #ff8fbd1c
+}
+.message-form button{width:100%}
+.form-hint{font-size:12px;color:#d9b8cf;text-align:center;margin-top:12px}
+
+.duration-intro{text-align:center;color:#f6dce9;margin-bottom:20px}
+.duration-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;margin:24px 0
+}
+.duration-unit{
+  padding:16px 7px;border-radius:16px;
+  background:#ffffff10;border:1px solid #ffacd033;text-align:center
+}
+.duration-number{
+  display:block;font-size:clamp(23px,6vw,34px);
+  font-weight:bold;color:#ffacd0;font-variant-numeric:tabular-nums
+}
+.duration-label{display:block;margin-top:7px;font-size:12px;color:#e7cddd}
+.duration-note{text-align:center;font-size:13px;color:#d9b8cf}
+
+/* لعبة الأسئلة */
+.quiz-box{
+  margin-top:20px;padding:18px;
+  border:1px solid #ffacd033;background:#ffffff09;border-radius:20px
+}
+.quiz-progress{color:#e7cddd;font-size:13px;margin-bottom:15px}
+.quiz-question{
+  color:#fff0f7;font-size:18px;line-height:1.9;margin-bottom:18px
+}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{
+  width:100%;padding:13px;border-radius:13px;
+  border:1px solid #ffffff25;background:#ffffff0c;
+  color:white;font:inherit;cursor:pointer;text-align:right;
+  transition:.2s;line-height:1.7
+}
+.quiz-option:hover:not(:disabled){
+  background:#ff75b522;border-color:#ff8fbd
+}
+.quiz-option:disabled{cursor:default;opacity:1}
+.quiz-option.correct{
+  background:#237a4b44;border-color:#50d890
+}
+.quiz-option.wrong{
+  background:#a52d4544;border-color:#ff647c
+}
+.quiz-feedback{
+  margin-top:15px;padding:13px;border-radius:13px;
+  background:#ffffff0d;line-height:1.9;color:#ffe0ed
+}
+.quiz-result{
+  text-align:center;padding:20px;border-radius:18px;
+  background:#ff75b514;border:1px solid #ff9bc933
+}
+.quiz-result strong{
+  display:block;color:#ffacd0;font-size:32px;margin:12px
+}
+[hidden]{display:none!important}
+
+.float-heart{
+  position:absolute;bottom:-35px;color:#ff8fbd88;
+  animation:rise linear forwards
+}
+@keyframes rise{
+  to{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
 @media(max-width:420px){
-  body{padding:12px}.shell{min-height:580px;padding:22px 17px;border-radius:24px}
-  .navgrid{gap:9px}.navbtn{font-size:14px;padding:14px 8px}
+  body{padding:12px}
+  .shell{min-height:580px;padding:22px 17px;border-radius:24px}
+  .navgrid{gap:9px}
+  .navbtn{font-size:14px;padding:14px 8px}
   p{font-size:15px}
+  .duration-grid{gap:6px}
+  .duration-unit{padding:13px 4px}
+  .duration-label{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important
+  }
 }
 </style>
 </head>
+
 <body>
 <div class="stars" id="stars"></div>
 <div class="hearts" id="hearts"></div>
+
 <main class="shell">
   <div class="topline">
     <div class="brand">♡ حكاية صغيرة لشوشو</div>
     <div class="counter" id="counter">الرئيسية</div>
   </div>
 
+  <!-- الرئيسية -->
   <section class="page active" id="home">
     <div class="symbol">♡</div>
     <h1>إلى شوشو ❤️</h1>
@@ -167,10 +261,12 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
       <button class="navbtn" onclick="openPage('surprise')">المفاجأة 🎁</button>
       <button class="navbtn" onclick="openPage('duration')">حكايتنا من البداية ⏳</button>
       <button class="navbtn" onclick="openPage('letter')">كلمة ليا 💌</button>
+      <button class="navbtn" onclick="openPage('quiz')">قد إيه تعرفيني؟ 🎯</button>
     </div>
     <div class="footer">اتعمل بكل الحب إلى شوشو ♡</div>
   </section>
 
+  <!-- ليه بحبك -->
   <section class="page" id="love">
     <div class="symbol">💗</div>
     <h1>ليه بحبك يا شوشو؟</h1>
@@ -184,6 +280,7 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
     <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
   </section>
 
+  <!-- رسالة ليكي -->
   <section class="page" id="message">
     <div class="symbol">💌</div>
     <h1>رسالة مخصوص ليكي</h1>
@@ -196,6 +293,7 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
     <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
   </section>
 
+  <!-- أمنياتي معاكي -->
   <section class="page" id="dream">
     <div class="symbol">🏡</div>
     <h1>أمنياتي معاكي</h1>
@@ -211,6 +309,7 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
     <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
   </section>
 
+  <!-- المفاجأة -->
   <section class="page" id="surprise">
     <div class="symbol">🎁</div>
     <h1>حاجة أخيرة عاوز أقولها ليكي</h1>
@@ -223,6 +322,7 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
     <button class="backbtn" onclick="openPage('home')">↩ ارجعي شوفي الصفحات تاني</button>
   </section>
 
+  <!-- عداد المدة -->
   <section class="page" id="duration">
     <div class="symbol">⏳</div>
     <h1>حكايتنا من البداية</h1>
@@ -245,11 +345,12 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
       <br><br>
       ويا رب لو إحنا خير لبعض، قرّب بينا في الحلال، واجمعنا على خير، واكتب لنا أيام جاية أجمل من كل اللي فات.
       <br><br>
-      **اللهم أدم علينا نعمة وجودنا في حياة بعض، واجعل القادم أجمل، ولا تحرمنا من فرحة نتمناها سوا.** 🤍
+      اللهم أدم علينا نعمة وجودنا في حياة بعض، واجعل القادم أجمل، ولا تحرمنا من فرحة نتمناها سوا. 🤍
     </div>
     <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
   </section>
 
+  <!-- كلمة ليا -->
   <section class="page" id="letter">
     <div class="symbol">💌</div>
     <h1>كلمة ليا</h1>
@@ -266,28 +367,59 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
     <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
   </section>
 
+  <!-- لعبة الأسئلة -->
+  <section class="page" id="quiz">
+    <div class="symbol">🎯</div>
+    <h1>قد إيه تعرفيني؟</h1>
+    <p>يلا نشوف شوشو عارفة عمار قد إيه! جاوبي على الأسئلة واختبري معلوماتك عنه. ❤️</p>
+
+    <div class="quiz-box" id="quiz-box">
+      <div class="quiz-progress" id="quiz-progress">السؤال 1 من 3</div>
+      <h2 class="quiz-question" id="quiz-question"></h2>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+      <button class="nextbtn" id="quiz-next" onclick="nextQuizQuestion()" hidden>السؤال التالي</button>
+    </div>
+
+    <div class="quiz-result" id="quiz-result" hidden>
+      <h2>خلصتي الأسئلة! ❤️</h2>
+      <p>نتيجتك يا شوشو:</p>
+      <strong id="quiz-score"></strong>
+      <p id="quiz-result-message"></p>
+      <button class="nextbtn" onclick="restartQuiz()">حاولي تاني 🔄</button>
+    </div>
+
+    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+  </section>
+
 </main>
 
 <script>
 const pageNames = {
-  home: "الرئيسية",
-  love: "ليه بحبك؟",
-  message: "رسالة ليكي",
-  dream: "أمنياتي معاكي",
-  surprise: "المفاجأة",
-  duration: "حكايتنا من البداية",
-  letter: "كلمة ليا"
+  home:"الرئيسية",
+  love:"ليه بحبك؟",
+  message:"رسالة ليكي",
+  dream:"أمنياتي معاكي",
+  surprise:"المفاجأة",
+  duration:"حكايتنا من البداية",
+  letter:"كلمة ليا",
+  quiz:"قد إيه تعرفيني؟"
 };
 
 function openPage(id) {
-  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(page =>
+    page.classList.remove("active")
+  );
+
   const target = document.getElementById(id);
   if (!target) return;
+
   target.classList.remove("active");
   void target.offsetWidth;
   target.classList.add("active");
+
   document.getElementById("counter").textContent = pageNames[id] || "";
-  window.scrollTo({top: 0, behavior: "smooth"});
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* عداد المدة منذ 24 نوفمبر 2026، الساعة 00:00 بتوقيت السعودية */
@@ -296,13 +428,13 @@ const storyStart = new Date("2026-11-24T00:00:00+03:00").getTime();
 function updateDuration() {
   const now = Date.now();
   const diff = now - storyStart;
+
   if (diff < 0) {
-    document.getElementById("duration-days").textContent = "—";
-    document.getElementById("duration-hours").textContent = "—";
-    document.getElementById("duration-minutes").textContent = "—";
-    document.getElementById("duration-seconds").textContent = "—";
+    ["duration-days","duration-hours","duration-minutes","duration-seconds"]
+      .forEach(id => document.getElementById(id).textContent = "—");
     return;
   }
+
   const totalSeconds = Math.floor(diff / 1000);
   const days = Math.floor(totalSeconds / 86400);
   const hours = Math.floor((totalSeconds % 86400) / 3600);
@@ -310,13 +442,14 @@ function updateDuration() {
   const seconds = totalSeconds % 60;
 
   document.getElementById("duration-days").textContent = days.toLocaleString("en-US");
-  document.getElementById("duration-hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("duration-minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("duration-seconds").textContent = String(seconds).padStart(2, "0");
+  document.getElementById("duration-hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("duration-minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("duration-seconds").textContent = String(seconds).padStart(2,"0");
 }
 updateDuration();
-setInterval(updateDuration, 1000);
+setInterval(updateDuration,1000);
 
+/* القلوب المتحركة */
 function makeHeart() {
   const heart = document.createElement("span");
   heart.className = "float-heart";
@@ -325,23 +458,23 @@ function makeHeart() {
   heart.style.fontSize = (14 + Math.random() * 20) + "px";
   heart.style.animationDuration = (6 + Math.random() * 5) + "s";
   document.getElementById("hearts").appendChild(heart);
-  setTimeout(() => heart.remove(), 11500);
+  setTimeout(() => heart.remove(),11500);
 }
-setInterval(makeHeart, 850);
+setInterval(makeHeart,850);
 
-/* توزيع نجوم ثابتة بوميض خفيف */
+/* النجوم */
 const starsLayer = document.getElementById("stars");
 for (let i = 0; i < 38; i++) {
   const star = document.createElement("span");
   star.className = "star";
-  star.style.left = (Math.random() * 100) + "vw";
-  star.style.top = (Math.random() * 100) + "vh";
-  star.style.animationDelay = (Math.random() * 3) + "s";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.animationDelay = Math.random() * 3 + "s";
   star.style.animationDuration = (2 + Math.random() * 2.5) + "s";
   starsLayer.appendChild(star);
 }
 
-/* لمعات صغيرة تظهر أحيانًا حول الموقع */
+/* اللمعات */
 function makeSparkle() {
   const sparkle = document.createElement("span");
   sparkle.className = "sparkle";
@@ -350,9 +483,159 @@ function makeSparkle() {
   sparkle.style.top = (12 + Math.random() * 76) + "vh";
   sparkle.style.fontSize = (10 + Math.random() * 12) + "px";
   document.body.appendChild(sparkle);
-  setTimeout(() => sparkle.remove(), 1300);
+  setTimeout(() => sparkle.remove(),1300);
 }
-setInterval(makeSparkle, 1250);
+setInterval(makeSparkle,1250);
+
+/* أسئلة عمار */
+const quizQuestions = [
+  {
+    question:"إيه المجال اللي عمار نفسه يشتغل فيه؟",
+    options:[
+      "Web Developer",
+      "Bug Bounty Hunter",
+      "UI/UX Designer",
+      "Game Developer"
+    ],
+    answer:1,
+    explanation:"عمار نفسه يبقى Bug Bounty Hunter ويكتشف الثغرات الأمنية."
+  },
+  {
+    question:"إيه الكلية اللي عمار نفسه يدخلها مستقبلًا؟",
+    options:[
+      "كلية الطب",
+      "كلية الهندسة",
+      "حاسبات ومعلومات – ذكاء اصطناعي",
+      "كلية التجارة"
+    ],
+    answer:2,
+    explanation:"عمار طموحه يدخل حاسبات ومعلومات ويتجه لمجال الذكاء الاصطناعي."
+  },
+  {
+    question:"إيه الحاجة اللي عمار نفسه يحققها في المستقبل؟",
+    options:[
+      "يبقى Bug Bounty Hunter محترف وينجح في المجال التقني",
+      "يبقى لاعب كرة مشهور",
+      "يفتح مطعم خاص",
+      "يسافر ويعيش بره"
+    ],
+    answer:0,
+    explanation:"عمار نفسه يحقق نجاح كبير في المجال التقني ويبني مستقبل مميز."
+  }
+];
+
+let currentQuestion = 0;
+let quizScore = 0;
+let answered = false;
+
+function showQuizQuestion() {
+  const q = quizQuestions[currentQuestion];
+
+  document.getElementById("quiz-progress").textContent =
+    `السؤال ${currentQuestion + 1} من ${quizQuestions.length}`;
+
+  document.getElementById("quiz-question").textContent = q.question;
+
+  const optionsBox = document.getElementById("quiz-options");
+  optionsBox.innerHTML = "";
+
+  document.getElementById("quiz-feedback").hidden = true;
+  document.getElementById("quiz-next").hidden = true;
+
+  answered = false;
+
+  q.options.forEach((option,index) => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+    button.textContent = option;
+    button.onclick = () => checkQuizAnswer(index,button);
+    optionsBox.appendChild(button);
+  });
+}
+
+function checkQuizAnswer(index,selectedButton) {
+  if (answered) return;
+
+  answered = true;
+
+  const q = quizQuestions[currentQuestion];
+  const buttons = document.querySelectorAll("#quiz-options .quiz-option");
+
+  buttons.forEach((button,i) => {
+    button.disabled = true;
+    if (i === q.answer) button.classList.add("correct");
+  });
+
+  const feedback = document.getElementById("quiz-feedback");
+
+  if (index === q.answer) {
+    quizScore++;
+    feedback.textContent = "إجابة صحيحة يا شوشو! ❤️ " + q.explanation;
+  } else {
+    selectedButton.classList.add("wrong");
+    feedback.textContent =
+      "للأسف إجابة غلط! الإجابة الصحيحة هي: " +
+      q.options[q.answer] + ". " + q.explanation;
+  }
+
+  feedback.hidden = false;
+
+  const nextButton = document.getElementById("quiz-next");
+  nextButton.textContent =
+    currentQuestion === quizQuestions.length - 1
+      ? "عرض النتيجة ❤️"
+      : "السؤال التالي";
+
+  nextButton.hidden = false;
+}
+
+function nextQuizQuestion() {
+  if (!answered) return;
+
+  currentQuestion++;
+
+  if (currentQuestion < quizQuestions.length) {
+    showQuizQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  document.getElementById("quiz-box").hidden = true;
+  document.getElementById("quiz-result").hidden = false;
+
+  document.getElementById("quiz-score").textContent =
+    `${quizScore} / ${quizQuestions.length}`;
+
+  let message = "";
+
+  if (quizScore === 3) {
+    message = "ما شاء الله! شوشو عارفة عمار كويس جدًا! ❤️";
+  } else if (quizScore === 2) {
+    message = "شطورة يا شوشو! عرفتي عنه حاجات كتير. 💗";
+  } else if (quizScore === 1) {
+    message = "بداية حلوة، لسه فيه حاجات تعرفيها عن عمار. ❤️";
+  } else {
+    message = "واضح إننا محتاجين نعرفك على عمار أكتر! 😂";
+  }
+
+  document.getElementById("quiz-result-message").textContent = message;
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  quizScore = 0;
+  answered = false;
+
+  document.getElementById("quiz-box").hidden = false;
+  document.getElementById("quiz-result").hidden = true;
+
+  showQuizQuestion();
+}
+
+/* تجهيز أول سؤال */
+showQuizQuestion();
 </script>
 </body>
 </html>
