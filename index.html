@@ -210,6 +210,64 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
 }
 [hidden]{display:none!important}
 
+/* لعبة الصناديق */
+.boxes-intro{
+  text-align:center;
+  color:#f6dce9;
+  margin-bottom:20px;
+}
+.boxes-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+  margin:28px 0;
+}
+.gift-box{
+  aspect-ratio:1;
+  border:1px solid #ffacd044;
+  border-radius:17px;
+  background:linear-gradient(145deg,#733c83,#382044);
+  color:white;
+  font-size:clamp(25px,7vw,38px);
+  cursor:pointer;
+  box-shadow:0 7px 20px #0003;
+  transition:transform .25s,filter .25s;
+}
+.gift-box:hover:not(:disabled){
+  transform:translateY(-5px) scale(1.04);
+  filter:brightness(1.2);
+}
+.gift-box:disabled{cursor:default;opacity:.8}
+.gift-box.opened{
+  background:#ffffff12;
+  border-color:#ff8fbd77;
+  animation:boxOpen .5s ease;
+}
+@keyframes boxOpen{
+  0%{transform:scale(.8) rotate(-8deg)}
+  60%{transform:scale(1.15) rotate(5deg)}
+  100%{transform:scale(1)}
+}
+.box-feedback{
+  min-height:90px;
+  padding:18px;
+  margin-top:15px;
+  border-radius:18px;
+  background:#ff75b514;
+  border:1px solid #ff9bc933;
+  text-align:center;
+  color:#ffe0ed;
+  line-height:2;
+}
+.box-final{
+  color:#ffacd0;
+  font-size:23px;
+  font-weight:bold;
+  line-height:2;
+  animation:textReveal .7s ease both;
+}
+.box-reset{width:100%;margin-top:12px}
+
 .float-heart{
   position:absolute;bottom:-35px;color:#ff8fbd88;
   animation:rise linear forwards
@@ -226,6 +284,8 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
   .duration-grid{gap:6px}
   .duration-unit{padding:13px 4px}
   .duration-label{font-size:11px}
+  .boxes-grid{gap:8px}
+  .gift-box{border-radius:13px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{
@@ -262,6 +322,7 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
       <button class="navbtn" onclick="openPage('duration')">حكايتنا من البداية ⏳</button>
       <button class="navbtn" onclick="openPage('letter')">كلمة ليا 💌</button>
       <button class="navbtn" onclick="openPage('quiz')">قد إيه تعرفيني؟ 🎯</button>
+      <button class="navbtn" onclick="openPage('boxes')">اختاري صندوقك 🎁</button>
     </div>
     <div class="footer">اتعمل بكل الحب إلى شوشو ♡</div>
   </section>
@@ -309,7 +370,7 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
     <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
   </section>
 
-  <!-- المفاجأة -->
+  <!-- المفاجأة القديمة -->
   <section class="page" id="surprise">
     <div class="symbol">🎁</div>
     <h1>حاجة أخيرة عاوز أقولها ليكي</h1>
@@ -392,6 +453,32 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
     <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
   </section>
 
+  <!-- لعبة الصناديق الجديدة -->
+  <section class="page" id="boxes">
+    <div class="symbol">🎁</div>
+    <h1>اختاري صندوقك</h1>
+
+    <p class="boxes-intro">
+      قدامك 10 صناديق، واحد بس فيهم مخبي مفاجأة مخصوصة ليكي.
+      اختاري صندوق وشوفي حظك! 😂❤️
+    </p>
+
+    <div class="boxes-grid" id="boxes-grid"></div>
+
+    <div class="box-feedback" id="box-feedback" aria-live="polite">
+      يلا اختاري أول صندوق! 👀
+    </div>
+
+    <button class="nextbtn box-reset" id="box-reset"
+      onclick="resetBoxes()" hidden>
+      العبِي من جديد 🔄
+    </button>
+
+    <button class="backbtn" onclick="openPage('home')">
+      ↩ رجوع للرئيسية
+    </button>
+  </section>
+
 </main>
 
 <script>
@@ -403,7 +490,8 @@ const pageNames = {
   surprise:"المفاجأة",
   duration:"حكايتنا من البداية",
   letter:"كلمة ليا",
-  quiz:"قد إيه تعرفيني؟"
+  quiz:"قد إيه تعرفيني؟",
+  boxes:"اختاري صندوقك"
 };
 
 function openPage(id) {
@@ -633,6 +721,85 @@ function restartQuiz() {
 
   showQuizQuestion();
 }
+
+/* لعبة الصناديق العشرة */
+let winningBox = 0;
+let openedBoxes = 0;
+let gameFinished = false;
+
+function resetBoxes(){
+  winningBox = Math.floor(Math.random() * 10);
+  openedBoxes = 0;
+  gameFinished = false;
+
+  const grid = document.getElementById("boxes-grid");
+  const feedback = document.getElementById("box-feedback");
+
+  grid.innerHTML = "";
+  feedback.textContent = "يلا اختاري أول صندوق! 👀";
+
+  document.getElementById("box-reset").hidden = true;
+
+  for(let i = 0; i < 10; i++){
+    const box = document.createElement("button");
+
+    box.className = "gift-box";
+    box.textContent = "🎁";
+    box.setAttribute("aria-label",`الصندوق رقم ${i + 1}`);
+
+    box.onclick = () => openGiftBox(i,box);
+
+    grid.appendChild(box);
+  }
+}
+
+function openGiftBox(index,button){
+  if(gameFinished || button.disabled) return;
+
+  button.disabled = true;
+  button.classList.add("opened");
+  openedBoxes++;
+
+  if(index === winningBox){
+    gameFinished = true;
+
+    button.textContent = "💝";
+
+    document.getElementById("box-feedback").innerHTML = `
+      <div class="box-final">
+        أخييرًا وصلتي 😂❤️
+        <br>
+        مستنيه حاجة؟
+        <br>
+        لا لا دا بس فعالية كدا على الضيق 😂
+      </div>
+    `;
+
+    document.querySelectorAll(".gift-box").forEach(box => {
+      box.disabled = true;
+    });
+
+    document.getElementById("box-reset").hidden = false;
+
+    for(let i = 0; i < 18; i++){
+      setTimeout(makeSparkle,i * 70);
+    }
+
+  }else{
+    button.textContent = "💗";
+
+    document.getElementById("box-feedback").textContent =
+      "لسه المفاجأة مستخبية.. جربي صندوق تاني 😂❤️";
+
+    if(openedBoxes === 9){
+      document.getElementById("box-feedback").textContent =
+        "فاضل صندوق واحد بس! 👀";
+    }
+  }
+}
+
+/* تجهيز اللعبة */
+resetBoxes();
 
 /* تجهيز أول سؤال */
 showQuizQuestion();
