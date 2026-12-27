@@ -268,6 +268,77 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
 }
 .box-reset{width:100%;margin-top:12px}
 
+/* صفحة أمنية في نجمة */
+.star-intro{
+  text-align:center;
+  color:#f6dce9;
+  margin-bottom:20px;
+}
+.wish-stars{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  max-width:330px;
+  margin:30px auto;
+  justify-items:center;
+}
+.wish-star{
+  width:75px;
+  height:75px;
+  border:1px solid #ffacd044;
+  border-radius:50%;
+  background:radial-gradient(circle,#ffffff16,#ffffff05);
+  color:#ffdf83;
+  font-size:43px;
+  cursor:pointer;
+  text-shadow:0 0 12px #ffd66b;
+  box-shadow:0 0 20px #ffcf6b18;
+  transition:transform .3s,background .3s,box-shadow .3s;
+  animation:wishGlow 2.2s ease-in-out infinite alternate;
+}
+.wish-star:hover{
+  transform:scale(1.17) rotate(12deg);
+  background:#ffcf6b20;
+  box-shadow:0 0 28px #ffcf6b66;
+}
+.wish-star.selected{
+  background:#ffcf6b25;
+  border-color:#ffdf83;
+  transform:scale(1.12);
+}
+@keyframes wishGlow{
+  from{filter:drop-shadow(0 0 3px #ffcf6b)}
+  to{filter:drop-shadow(0 0 13px #ff8fbd)}
+}
+.wish-result{
+  min-height:115px;
+  padding:20px;
+  margin:20px 0;
+  border-radius:18px;
+  border:1px solid #ffacd044;
+  background:linear-gradient(135deg,#ff75b514,#b77aff12);
+  color:#ffe0ed;
+  font-size:16px;
+  line-height:2.1;
+  text-align:center;
+  display:grid;
+  place-items:center;
+  opacity:1;
+  transition:opacity .3s ease;
+}
+.wish-result.show{
+  animation:wishReveal .6s ease both;
+}
+@keyframes wishReveal{
+  from{opacity:0;transform:translateY(10px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.wish-hint{
+  text-align:center;
+  color:#d9b8cf;
+  font-size:13px;
+}
+
 .float-heart{
   position:absolute;bottom:-35px;color:#ff8fbd88;
   animation:rise linear forwards
@@ -286,6 +357,8 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
   .duration-label{font-size:11px}
   .boxes-grid{gap:8px}
   .gift-box{border-radius:13px}
+  .wish-stars{gap:12px}
+  .wish-star{width:65px;height:65px;font-size:38px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{
@@ -323,6 +396,7 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
       <button class="navbtn" onclick="openPage('letter')">كلمة ليا 💌</button>
       <button class="navbtn" onclick="openPage('quiz')">قد إيه تعرفيني؟ 🎯</button>
       <button class="navbtn" onclick="openPage('boxes')">اختاري صندوقك 🎁</button>
+      <button class="navbtn" onclick="openPage('starWish')">أمنية في نجمة ⭐</button>
     </div>
     <div class="footer">اتعمل بكل الحب إلى شوشو ♡</div>
   </section>
@@ -453,30 +527,48 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
     <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
   </section>
 
-  <!-- لعبة الصناديق الجديدة -->
+  <!-- لعبة الصناديق -->
   <section class="page" id="boxes">
     <div class="symbol">🎁</div>
     <h1>اختاري صندوقك</h1>
-
     <p class="boxes-intro">
       قدامك 10 صناديق، واحد بس فيهم مخبي مفاجأة مخصوصة ليكي.
       اختاري صندوق وشوفي حظك! 😂❤️
     </p>
-
     <div class="boxes-grid" id="boxes-grid"></div>
-
     <div class="box-feedback" id="box-feedback" aria-live="polite">
       يلا اختاري أول صندوق! 👀
     </div>
-
-    <button class="nextbtn box-reset" id="box-reset"
-      onclick="resetBoxes()" hidden>
+    <button class="nextbtn box-reset" id="box-reset" onclick="resetBoxes()" hidden>
       العبِي من جديد 🔄
     </button>
+    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+  </section>
 
-    <button class="backbtn" onclick="openPage('home')">
-      ↩ رجوع للرئيسية
-    </button>
+  <!-- أمنية في نجمة -->
+  <section class="page" id="starWish">
+    <div class="symbol">⭐</div>
+    <h1>أمنية في نجمة</h1>
+    <p class="star-intro">
+      اختاري نجمة من السما يا شوشو، يمكن تلاقي جواها أمنية حلوة ليكي. ❤️
+    </p>
+
+    <div class="wish-stars">
+      <button class="wish-star" aria-label="النجمة الأولى" onclick="chooseStar(0)">✦</button>
+      <button class="wish-star" aria-label="النجمة الثانية" onclick="chooseStar(1)">✧</button>
+      <button class="wish-star" aria-label="النجمة الثالثة" onclick="chooseStar(2)">✦</button>
+      <button class="wish-star" aria-label="النجمة الرابعة" onclick="chooseStar(3)">✧</button>
+      <button class="wish-star" aria-label="النجمة الخامسة" onclick="chooseStar(4)">✦</button>
+      <button class="wish-star" aria-label="النجمة السادسة" onclick="chooseStar(5)">✧</button>
+    </div>
+
+    <div class="wish-result" id="wishResult" aria-live="polite">
+      اختاري نجمتك الأولى وشوفي الأمنية اللي مستخبية جواها. ⭐
+    </div>
+
+    <p class="wish-hint">كل نجمة جواها أمنية مختلفة ليكي ❤️</p>
+
+    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
   </section>
 
 </main>
@@ -491,7 +583,8 @@ const pageNames = {
   duration:"حكايتنا من البداية",
   letter:"كلمة ليا",
   quiz:"قد إيه تعرفيني؟",
-  boxes:"اختاري صندوقك"
+  boxes:"اختاري صندوقك",
+  starWish:"أمنية في نجمة"
 };
 
 function openPage(id) {
@@ -550,7 +643,7 @@ function makeHeart() {
 }
 setInterval(makeHeart,850);
 
-/* النجوم */
+/* النجوم الخلفية */
 const starsLayer = document.getElementById("stars");
 for (let i = 0; i < 38; i++) {
   const star = document.createElement("span");
@@ -762,7 +855,6 @@ function openGiftBox(index,button){
 
   if(index === winningBox){
     gameFinished = true;
-
     button.textContent = "💝";
 
     document.getElementById("box-feedback").innerHTML = `
@@ -798,10 +890,39 @@ function openGiftBox(index,button){
   }
 }
 
-/* تجهيز اللعبة */
-resetBoxes();
+/* أمنية في نجمة */
+const starWishes = [
+  "يا رب أشوفك دايمًا مبسوطة، وكل حاجة نفسك فيها تبقى حقيقة. ❤️",
+  "أمنيتي إن الأيام الجاية تكون مليانة فرحة وراحة لقلبك. 🤍",
+  "يا رب يفضل بينا الود والتفاهم، ونكون دايمًا سند لبعض. ❤️",
+  "أتمنى في يوم نحقق أحلامنا ونبص لورا ونفتكر إننا وصلنا سوا. 🏡",
+  "يا رب يحفظك من كل زعل، ويكتبلك أجمل نصيب وأحلى أيام. ✨",
+  "وأمنيتي الأخيرة؟ إن ربنا يجمعنا على خير ويكتب لنا اللي فيه الخير. ❤️"
+];
 
-/* تجهيز أول سؤال */
+function chooseStar(index) {
+  const result = document.getElementById("wishResult");
+  const stars = document.querySelectorAll(".wish-star");
+
+  stars.forEach(star => star.classList.remove("selected"));
+  stars[index].classList.add("selected");
+
+  result.classList.remove("show");
+  result.style.opacity = "0";
+
+  setTimeout(() => {
+    result.textContent = starWishes[index];
+    result.style.opacity = "1";
+    result.classList.add("show");
+
+    for(let i = 0; i < 5; i++){
+      setTimeout(makeSparkle,i * 100);
+    }
+  },300);
+}
+
+/* تجهيز الألعاب */
+resetBoxes();
 showQuizQuestion();
 </script>
 </body>
