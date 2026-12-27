@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#140d20">
+<title>إلى شوشو ♡</title>
+<style>
+:root {
+  --pink:#ff8fbd;
+  --pink2:#ff4f9a;
+  --purple:#b77aff;
+  --text:#fff4fa;
+  --muted:#e7cddd;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:22px;
+  display:grid; place-items:center; overflow-x:hidden;
+  color:var(--text); font-family:Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%,#57264c66,transparent 32%),
+    radial-gradient(circle at 85% 85%,#42266a66,transparent 35%),
+    linear-gradient(145deg,#100b1b,#211027 55%,#100b1b);
+}
+body:before,body:after{
+  content:""; position:fixed; width:240px;height:240px;border-radius:50%;
+  filter:blur(85px);opacity:.18;pointer-events:none;z-index:-1;
+}
+body:before{background:#ff4f9a;top:-80px;right:-70px}
+body:after{background:#9360ff;bottom:-90px;left:-70px}
+body{
+  background-image:
+    radial-gradient(circle at 15% 15%,#57264c66,transparent 32%),
+    radial-gradient(circle at 85% 85%,#42266a66,transparent 35%),
+    radial-gradient(circle at 50% 0%,#63315b22,transparent 45%),
+    linear-gradient(145deg,#100b1b,#211027 55%,#100b1b);
+}
+.stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.star{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:#ffe5f2;box-shadow:0 0 9px 2px #ffc2df88;
+  animation:twinkle 2.8s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.15;transform:scale(.65)}to{opacity:.95;transform:scale(1.35)}}
+.sparkle{
+  position:fixed;z-index:5;pointer-events:none;color:#ffd5e9;
+  text-shadow:0 0 10px #ff8fbd,0 0 20px #c88cff;
+  animation:sparkleOut 1.25s ease-out forwards;
+}
+@keyframes sparkleOut{
+  0%{opacity:0;transform:translateY(8px) scale(.4) rotate(0)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translateY(-34px) scale(1.5) rotate(90deg)}
+}
+.shell{
+  width:min(100%,690px); min-height:610px; position:relative;
+  padding:clamp(22px,5vw,42px); border:1px solid #ffffff24;
+  border-radius:30px; background:#ffffff0d; backdrop-filter:blur(16px);
+  box-shadow:0 24px 90px #0007,0 0 45px #ff4f9a12;
+  overflow:hidden;
+}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+.brand{color:var(--pink);font-size:14px;letter-spacing:.5px}
+.counter{font-size:12px;color:#d9b8cf;border:1px solid #ffffff20;border-radius:30px;padding:7px 12px}
+.page{display:none;animation:enter .45s ease both}
+.page.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.page.active h1,
+.page.active h2,
+.page.active p,
+.page.active .quote {
+  opacity: 0;
+  animation: textReveal .65s ease forwards;
+}
+.page.active h1 { animation-delay: .12s; }
+.page.active h2 { animation-delay: .22s; }
+.page.active p:nth-of-type(1) { animation-delay: .25s; }
+.page.active p:nth-of-type(2) { animation-delay: .55s; }
+.page.active p:nth-of-type(3) { animation-delay: .85s; }
+.page.active p:nth-of-type(4) { animation-delay: 1.15s; }
+.page.active p:nth-of-type(5) { animation-delay: 1.45s; }
+.page.active p:nth-of-type(6) { animation-delay: 1.75s; }
+.page.active p:nth-of-type(7) { animation-delay: 2.05s; }
+.page.active .quote { animation-delay: 2.25s; }
+@keyframes textReveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.symbol{font-size:58px;line-height:1.3;margin:5px 0 12px;filter:drop-shadow(0 0 18px #ff75b577)}
+h1{font-size:clamp(27px,6vw,38px);color:#ffacd0;margin:8px 0 18px}
+h2{color:#ffc0da;font-size:21px;margin:0 0 15px}
+p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
+.lead{font-size:17px;color:#fff0f7}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#ffffff35,transparent);margin:22px 0}
+.navgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.navbtn,.backbtn,.nextbtn{
+  border:1px solid #ffffff20;border-radius:16px;padding:15px 12px;
+  color:white;font:inherit;font-size:15px;cursor:pointer;transition:.22s;
+}
+.navbtn{background:linear-gradient(135deg,#ff559b,#9854d7);box-shadow:0 8px 22px #b43e8222;position:relative;overflow:hidden}
+.navbtn:after{
+  content:"";position:absolute;top:-80%;left:-45%;width:28%;height:260%;
+  background:#ffffff30;transform:rotate(25deg);transition:left .65s ease;
+}
+.navbtn:hover:after{left:130%}
+.navbtn:hover,.nextbtn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.backbtn{background:#ffffff10;width:100%;margin-top:25px}
+.nextbtn{background:linear-gradient(135deg,#ff559b,#9854d7);margin-top:8px}
+.message-form{margin-top:20px}
+.message-form label{display:block;color:#ffe0ed;margin:0 0 9px;font-size:15px}
+.message-form textarea{
+  width:100%;min-height:150px;resize:vertical;padding:15px;
+  border:1px solid #ffacd044;border-radius:16px;outline:none;
+  background:#ffffff0d;color:#fff4fa;font:inherit;font-size:15px;line-height:1.9;
+}
+.message-form textarea::placeholder{color:#d9b8cf99}
+.message-form textarea:focus{border-color:#ff8fbd;box-shadow:0 0 0 3px #ff8fbd1c}
+.message-form button{width:100%}
+.form-hint{font-size:12px;color:#d9b8cf;text-align:center;margin-top:12px}
+.duration-intro{text-align:center;color:#f6dce9;margin-bottom:20px}
+.duration-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:24px 0}
+.duration-unit{padding:16px 7px;border-radius:16px;background:#ffffff10;border:1px solid #ffacd033;text-align:center}
+.duration-number{display:block;font-size:clamp(23px,6vw,34px);font-weight:bold;color:#ffacd0;font-variant-numeric:tabular-nums}
+.duration-label{display:block;margin-top:7px;font-size:12px;color:#e7cddd}
+.duration-note{text-align:center;font-size:13px;color:#d9b8cf}
+@media(max-width:420px){.duration-grid{gap:6px}.duration-unit{padding:13px 4px}.duration-label{font-size:11px}}
+.quote{
+  margin:22px 0 5px;padding:18px;border-radius:18px;
+  background:#ff75b514;border:1px solid #ff9bc933;
+  color:#ffe0ed;font-size:17px;line-height:2;font-weight:bold;
+}
+.footer{margin-top:30px;text-align:center;color:#cda9c2;font-size:12px}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.float-heart{position:absolute;bottom:-35px;color:#ff8fbd88;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:420px){
+  body{padding:12px}.shell{min-height:580px;padding:22px 17px;border-radius:24px}
+  .navgrid{gap:9px}.navbtn{font-size:14px;padding:14px 8px}
+  p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="hearts" id="hearts"></div>
+<main class="shell">
+  <div class="topline">
+    <div class="brand">♡ حكاية صغيرة لشوشو</div>
+    <div class="counter" id="counter">الرئيسية</div>
+  </div>
+
+  <section class="page active" id="home">
+    <div class="symbol">♡</div>
+    <h1>إلى شوشو ❤️</h1>
+    <p class="lead">عملتلك المكان ده مخصوص عشانك، وكل صفحة فيه وراها كلام من قلبي ليكي.</p>
+    <p>خدي وقتك واتصفحي براحتك… دي شوية كلمات نفسي توصلك.</p>
+    <div class="rule"></div>
+    <h2>اختاري صفحة نبدأ بيها</h2>
+    <div class="navgrid">
+      <button class="navbtn" onclick="openPage('love')">ليه بحبك؟ 💗</button>
+      <button class="navbtn" onclick="openPage('message')">رسالة ليكي 💌</button>
+      <button class="navbtn" onclick="openPage('dream')">أمنياتي معاكي 🏡</button>
+      <button class="navbtn" onclick="openPage('surprise')">المفاجأة 🎁</button>
+      <button class="navbtn" onclick="openPage('duration')">حكايتنا من البداية ⏳</button>
+      <button class="navbtn" onclick="openPage('letter')">كلمة ليا 💌</button>
+    </div>
+    <div class="footer">اتعمل بكل الحب إلى شوشو ♡</div>
+  </section>
+
+  <section class="page" id="love">
+    <div class="symbol">💗</div>
+    <h1>ليه بحبك يا شوشو؟</h1>
+    <p>أنا مش عارف أحددلك بداية إحساسي ناحيتك، بس كل اللي أعرفه إنك من الناس القليلة اللي حسيت معاهم بحاجة مختلفة.</p>
+    <p>من أول ما عرفتك حسيت إني مرتاحلك، وإن قلبي اتطمن لوجودك من غير ما أحتاج أبرر لنفسي السبب.</p>
+    <p>فيكي حاجة مش شبه حد، حاجة خلتني أحس إن الكلام معاكي سهل، وإن وجودك لوحده كفاية يخلّي يومي أحلى.</p>
+    <p>أنا بحبك عشان بقيتي قريبة من قلبي بطريقة مش عارف أوصفها، عشان بقيت أحب أشاركك تفاصيل يومي، وأحكيلك عن الحاجات الصغيرة قبل الكبيرة.</p>
+    <p>بحب إحساسي وأنا بتكلم معاكي، وبحب إنك بقيتي شخص وجوده بيفرق معايا، وإن مجرد رسالة منك ممكن ترسم ابتسامة على وشي.</p>
+    <p>يمكن مش بعرف أعبّر عن كل اللي جوايا، ويمكن ساعات كلامي ميكونش كفاية، بس صدقيني إنتِ ليكي مكانة خاصة عندي.</p>
+    <div class="quote">أنا محبتكيش عشان سبب واحد، أنا حبيتك عشان وسط كل الناس حسيت إن قلبي ارتاح ليكي إنتِ. ❤️</div>
+    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+  </section>
+
+  <section class="page" id="message">
+    <div class="symbol">💌</div>
+    <h1>رسالة مخصوص ليكي</h1>
+    <p>يمكن مش كل مرة بعرف أقولك اللي جوايا، بس في حاجات كتير نفسي تعرفيها.</p>
+    <p>أنا مبسوط إنك بقيتي جزء من أيامي، ومبسوط إني لقيت شخص أقدر أتكلم معاه بعفوية ومن غير ما أفكر كتير في كل كلمة بقولها.</p>
+    <p>عاوزك تعرفي إنك مش مطالبة تكوني مثالية، ولا إنك تكوني مبسوطة طول الوقت، أنا مقدّر إن ليكي أيام حلوة وأيام صعبة، ونفسي أكون موجود أسمعك وأفهمك وأساندك.</p>
+    <p>مش عاوزك تشيلي هم إنك تحكيلي عن حاجة مضايقاكي، ولا تخافي تكوني على طبيعتك.</p>
+    <p>كل اللي أتمناه إنك تفضلي بخير، وإنك تعرفي دايمًا إن ليكي حد بيتمنالك السعادة من قلبه.</p>
+    <div class="quote">وجودك في حياتي مش تفصيلة عابرة يا شوشو، إنتِ بقيتي من أجمل الحاجات اللي حصلتلي. ❤️</div>
+    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+  </section>
+
+  <section class="page" id="dream">
+    <div class="symbol">🏡</div>
+    <h1>أمنياتي معاكي</h1>
+    <p>عارفة إيه أكتر حاجة بتمنى تحصل؟</p>
+    <p>إني في يوم من الأيام أشوفك جنبي، ونكون حققنا حلمنا، وربنا جمعنا في الحلال، وبقينا لبعض بالحلال.</p>
+    <p>نفسي نتجوز ونبني بيت صغير يكون عالمنا الخاص، بيت مليان حب وراحة وطمأنينة، وكل ركن فيه يحكي حكاية من حكاياتنا.</p>
+    <p>نفسي أصحى كل يوم وألاقيكي جنبي، وأسألك عن يومك، ونشارك بعض تفاصيل حياتنا، ونضحك على أبسط الحاجات، ونعدّي أي صعوبة وإحنا سوا.</p>
+    <p>نفسي أحقق معاكي كل أمنياتك، وأشوف عينيكي فرحانة، وأكون سبب في سعادتك، وأفضل أشجعك لحد ما توصلي لكل حاجة بتحلمي بيها.</p>
+    <p>مش بوعدك إن الحياة هتكون من غير صعوبات، لكن بتمنى نكون دايمًا إيد واحدة، نساند بعض ونفهم بعض ونختار بعض كل يوم.</p>
+    <p>ونفسي لما نكبر ونفتكر بداية حكايتنا، نبتسم ونقول: الحمد لله إن ربنا جمعنا وكتب لنا نكون لبعض.</p>
+    <div class="quote">كل اللي بتمناه إن بيتنا في يوم من الأيام يبقى أجمل مكان نرجعله، وإنك تكوني شريكتي في كل تفاصيل العمر. ❤️</div>
+    <p>ربنا يكتبك من نصيبي يا شوشو، ويجمعنا في الحلال على خير.</p>
+    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+  </section>
+
+  <section class="page" id="surprise">
+    <div class="symbol">🎁</div>
+    <h1>حاجة أخيرة عاوز أقولها ليكي</h1>
+    <p>لو وصلتي لحد هنا، فعاوزك تعرفي إن كل كلمة في الموقع ده اتكتبت مخصوص عشانك.</p>
+    <p>يمكن الموقع مجرد صفحات وكلام، لكن ورا كل صفحة إحساس حقيقي، ورا كل كلمة أمنية نفسي تتحقق.</p>
+    <p>أنا مش عارف المستقبل مخبيلنا إيه، لكن كل اللي بتمناه إن ربنا يكتب لنا الخير، وإن الأيام الجاية تكون أجمل، وإننا نفضل سبب في سعادة بعض.</p>
+    <p>شكرًا إنك دخلتي حياتي، وشكرًا على كل لحظة حلوة كنتِ سبب فيها.</p>
+    <div class="quote">ولو كان ليا أمنية واحدة أكررها كل يوم، فهي إن ربنا يجمعني بيكي في الحلال، وأفضل أشوف ضحكتك طول العمر. ❤️</div>
+    <h2 style="margin-top:22px">بحبك يا شوشو ❤️</h2>
+    <button class="backbtn" onclick="openPage('home')">↩ ارجعي شوفي الصفحات تاني</button>
+  </section>
+
+  <section class="page" id="duration">
+    <div class="symbol">⏳</div>
+    <h1>حكايتنا من البداية</h1>
+    <p class="duration-intro">من يوم 24 نوفمبر 2026 بدأت حكاية ليها مكانة خاصة في قلبي… ودي مدتها لحد دلوقتي. ❤️</p>
+    <div class="duration-grid" aria-live="off">
+      <div class="duration-unit"><span class="duration-number" id="duration-days">0</span><span class="duration-label">يوم</span></div>
+      <div class="duration-unit"><span class="duration-number" id="duration-hours">0</span><span class="duration-label">ساعة</span></div>
+      <div class="duration-unit"><span class="duration-number" id="duration-minutes">0</span><span class="duration-label">دقيقة</span></div>
+      <div class="duration-unit"><span class="duration-number" id="duration-seconds">0</span><span class="duration-label">ثانية</span></div>
+    </div>
+    <p class="duration-note">كل ثانية بتعدّي بتضيف لحكايتنا وقت وذكرى جديدة… ❤️</p>
+    <div class="quote">
+      ربنا يديمنا لبعض ومع بعض طول الوقت، ويخلّي وجودنا في حياة بعض نعمة ما نفقدهاش أبدًا. ❤️
+      <br><br>
+      يا رب ما يكونش فيه أي حاجة تقدر تفرّقنا عن بعض مهما كانت، واكتب لنا دايمًا الخير والراحة والطمأنينة.
+      <br><br>
+      يا رب احفظها من كل سوء، وفرّح قلبها، وحقق لها كل اللي بتتمناه، وابعد عنها الحزن والتعب.
+      <br><br>
+      يا رب ارزقنا الصبر والتفاهم، وخلّي بينا مودة ورحمة، وعلّمنا نعدّي أي خلاف بالحُب والاحترام.
+      <br><br>
+      ويا رب لو إحنا خير لبعض، قرّب بينا في الحلال، واجمعنا على خير، واكتب لنا أيام جاية أجمل من كل اللي فات.
+      <br><br>
+      **اللهم أدم علينا نعمة وجودنا في حياة بعض، واجعل القادم أجمل، ولا تحرمنا من فرحة نتمناها سوا.** 🤍
+    </div>
+    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+  </section>
+
+  <section class="page" id="letter">
+    <div class="symbol">💌</div>
+    <h1>كلمة ليا</h1>
+    <p>نفسي أسمع منك كلمة من قلبك… اكتبيلي أي حاجة نفسك تقوليهالي، حتى لو كانت جملة صغيرة. هتكون ذكرى حلوة أحتفظ بيها. ❤️</p>
+    <form class="message-form" action="https://formsubmit.co/bugbounty0x0x@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="رسالة جديدة من شوشو 💌">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <label for="shosho-message">اكتبي كلمتك هنا:</label>
+      <textarea id="shosho-message" name="message" maxlength="2000" placeholder="فيه كلمة نفسي أقولها لك..." required></textarea>
+      <button class="nextbtn" type="submit">إرسال لعمار ❤️</button>
+      <p class="form-hint">رسالتك هتوصل على البريد المخصص لاستقبالها.</p>
+    </form>
+    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+  </section>
+
+</main>
+
+<script>
+const pageNames = {
+  home: "الرئيسية",
+  love: "ليه بحبك؟",
+  message: "رسالة ليكي",
+  dream: "أمنياتي معاكي",
+  surprise: "المفاجأة",
+  duration: "حكايتنا من البداية",
+  letter: "كلمة ليا"
+};
+
+function openPage(id) {
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.classList.remove("active");
+  void target.offsetWidth;
+  target.classList.add("active");
+  document.getElementById("counter").textContent = pageNames[id] || "";
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+/* عداد المدة منذ 24 نوفمبر 2026، الساعة 00:00 بتوقيت السعودية */
+const storyStart = new Date("2026-11-24T00:00:00+03:00").getTime();
+
+function updateDuration() {
+  const now = Date.now();
+  const diff = now - storyStart;
+  if (diff < 0) {
+    document.getElementById("duration-days").textContent = "—";
+    document.getElementById("duration-hours").textContent = "—";
+    document.getElementById("duration-minutes").textContent = "—";
+    document.getElementById("duration-seconds").textContent = "—";
+    return;
+  }
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  document.getElementById("duration-days").textContent = days.toLocaleString("en-US");
+  document.getElementById("duration-hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("duration-minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("duration-seconds").textContent = String(seconds).padStart(2, "0");
+}
+updateDuration();
+setInterval(updateDuration, 1000);
+
+function makeHeart() {
+  const heart = document.createElement("span");
+  heart.className = "float-heart";
+  heart.textContent = Math.random() > .5 ? "♡" : "♥️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(() => heart.remove(), 11500);
+}
+setInterval(makeHeart, 850);
+
+/* توزيع نجوم ثابتة بوميض خفيف */
+const starsLayer = document.getElementById("stars");
+for (let i = 0; i < 38; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.style.left = (Math.random() * 100) + "vw";
+  star.style.top = (Math.random() * 100) + "vh";
+  star.style.animationDelay = (Math.random() * 3) + "s";
+  star.style.animationDuration = (2 + Math.random() * 2.5) + "s";
+  starsLayer.appendChild(star);
+}
+
+/* لمعات صغيرة تظهر أحيانًا حول الموقع */
+function makeSparkle() {
+  const sparkle = document.createElement("span");
+  sparkle.className = "sparkle";
+  sparkle.textContent = Math.random() > .5 ? "✦" : "✧";
+  sparkle.style.left = (5 + Math.random() * 90) + "vw";
+  sparkle.style.top = (12 + Math.random() * 76) + "vh";
+  sparkle.style.fontSize = (10 + Math.random() * 12) + "px";
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 1300);
+}
+setInterval(makeSparkle, 1250);
+</script>
+</body>
+</html>
