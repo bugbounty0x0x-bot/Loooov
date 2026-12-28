@@ -7,81 +7,29 @@
 <title>إلى شوشو ♡</title>
 
 <style>
-:root {
-  --pink:#ff8fbd;
-  --pink2:#ff4f9a;
-  --purple:#b77aff;
-  --text:#fff4fa;
-  --muted:#e7cddd;
-}
+:root{--pink:#ff8fbd;--pink2:#ff4f9a;--purple:#b77aff;--text:#fff4fa;--muted:#e7cddd}
 *{box-sizing:border-box}
 body{
-  margin:0;min-height:100vh;padding:22px;
-  display:grid;place-items:center;overflow-x:hidden;
-  color:var(--text);font-family:Tahoma,Arial,sans-serif;
-  background:
-    radial-gradient(circle at 15% 15%,#57264c66,transparent 32%),
-    radial-gradient(circle at 85% 85%,#42266a66,transparent 35%),
-    radial-gradient(circle at 50% 0%,#63315b22,transparent 45%),
-    linear-gradient(145deg,#100b1b,#211027 55%,#100b1b);
+margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;
+overflow-x:hidden;color:var(--text);font-family:Tahoma,Arial,sans-serif;
+background:radial-gradient(circle at 15% 15%,#57264c66,transparent 32%),radial-gradient(circle at 85% 85%,#42266a66,transparent 35%),radial-gradient(circle at 50% 0%,#63315b22,transparent 45%),linear-gradient(145deg,#100b1b,#211027 55%,#100b1b)
 }
-body:before,body:after{
-  content:"";position:fixed;width:240px;height:240px;
-  border-radius:50%;filter:blur(85px);opacity:.18;
-  pointer-events:none;z-index:-1;
-}
+body:before,body:after{content:"";position:fixed;width:240px;height:240px;border-radius:50%;filter:blur(85px);opacity:.18;pointer-events:none;z-index:-1}
 body:before{background:#ff4f9a;top:-80px;right:-70px}
 body:after{background:#9360ff;bottom:-90px;left:-70px}
-
-.stars,.hearts{
-  position:fixed;inset:0;overflow:hidden;
-  pointer-events:none;z-index:-1
-}
-.star{
-  position:absolute;width:3px;height:3px;border-radius:50%;
-  background:#ffe5f2;box-shadow:0 0 9px 2px #ffc2df88;
-  animation:twinkle 2.8s ease-in-out infinite alternate;
-}
-@keyframes twinkle{
-  from{opacity:.15;transform:scale(.65)}
-  to{opacity:.95;transform:scale(1.35)}
-}
-.sparkle{
-  position:fixed;z-index:5;pointer-events:none;
-  color:#ffd5e9;text-shadow:0 0 10px #ff8fbd,0 0 20px #c88cff;
-  animation:sparkleOut 1.25s ease-out forwards;
-}
-@keyframes sparkleOut{
-  0%{opacity:0;transform:translateY(8px) scale(.4)}
-  20%{opacity:1}
-  100%{opacity:0;transform:translateY(-34px) scale(1.5) rotate(90deg)}
-}
-.shell{
-  width:min(100%,690px);min-height:610px;position:relative;
-  padding:clamp(22px,5vw,42px);
-  border:1px solid #ffffff24;border-radius:30px;
-  background:#ffffff0d;backdrop-filter:blur(16px);
-  box-shadow:0 24px 90px #0007,0 0 45px #ff4f9a12;
-  overflow:hidden;
-}
-.topline{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;margin-bottom:25px
-}
+.stars,.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe5f2;box-shadow:0 0 9px 2px #ffc2df88;animation:twinkle 2.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.65)}to{opacity:.95;transform:scale(1.35)}}
+.sparkle{position:fixed;z-index:5;pointer-events:none;color:#ffd5e9;text-shadow:0 0 10px #ff8fbd,0 0 20px #c88cff;animation:sparkleOut 1.25s ease-out forwards}
+@keyframes sparkleOut{0%{opacity:0;transform:translateY(8px) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.5) rotate(90deg)}}
+.shell{width:min(100%,690px);min-height:610px;position:relative;padding:clamp(22px,5vw,42px);border:1px solid #ffffff24;border-radius:30px;background:#ffffff0d;backdrop-filter:blur(16px);box-shadow:0 24px 90px #0007,0 0 45px #ff4f9a12;overflow:hidden}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
 .brand{color:var(--pink);font-size:14px}
-.counter{
-  font-size:12px;color:#d9b8cf;
-  border:1px solid #ffffff20;border-radius:30px;padding:7px 12px
-}
+.counter{font-size:12px;color:#d9b8cf;border:1px solid #ffffff20;border-radius:30px;padding:7px 12px}
 .page{display:none;animation:enter .45s ease both}
 .page.active{display:block}
-@keyframes enter{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.page.active h1,.page.active h2,.page.active p,.page.active .quote{
-  opacity:0;animation:textReveal .65s ease forwards
-}
+@keyframes enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.page.active h1,.page.active h2,.page.active p,.page.active .quote{opacity:0;animation:textReveal .65s ease forwards}
 .page.active h1{animation-delay:.12s}
 .page.active h2{animation-delay:.22s}
 .page.active p:nth-of-type(1){animation-delay:.25s}
@@ -92,280 +40,97 @@ body:after{background:#9360ff;bottom:-90px;left:-70px}
 .page.active p:nth-of-type(6){animation-delay:1.75s}
 .page.active p:nth-of-type(7){animation-delay:2.05s}
 .page.active .quote{animation-delay:2.25s}
-@keyframes textReveal{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.symbol{
-  font-size:58px;line-height:1.3;margin:5px 0 12px;
-  filter:drop-shadow(0 0 18px #ff75b577)
-}
+@keyframes textReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.symbol{font-size:58px;line-height:1.3;margin:5px 0 12px;filter:drop-shadow(0 0 18px #ff75b577)}
 h1{font-size:clamp(27px,6vw,38px);color:#ffacd0;margin:8px 0 18px}
 h2{color:#ffc0da;font-size:21px;margin:0 0 15px}
 p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
 .lead{font-size:17px;color:#fff0f7}
-.rule{
-  height:1px;background:linear-gradient(90deg,transparent,#ffffff35,transparent);
-  margin:22px 0
-}
-.navgrid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;margin-top:26px
-}
-.navbtn,.backbtn,.nextbtn{
-  border:1px solid #ffffff20;border-radius:16px;
-  padding:15px 12px;color:white;font:inherit;
-  font-size:15px;cursor:pointer;transition:.22s
-}
-.navbtn{
-  background:linear-gradient(135deg,#ff559b,#9854d7);
-  box-shadow:0 8px 22px #b43e8222;
-  position:relative;overflow:hidden
-}
-.navbtn:after{
-  content:"";position:absolute;top:-80%;left:-45%;
-  width:28%;height:260%;background:#ffffff30;
-  transform:rotate(25deg);transition:left .65s ease
-}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#ffffff35,transparent);margin:22px 0}
+.navgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.navbtn,.backbtn,.nextbtn{border:1px solid #ffffff20;border-radius:16px;padding:15px 12px;color:white;font:inherit;font-size:15px;cursor:pointer;transition:.22s}
+.navbtn{background:linear-gradient(135deg,#ff559b,#9854d7);box-shadow:0 8px 22px #b43e8222;position:relative;overflow:hidden}
+.navbtn:after{content:"";position:absolute;top:-80%;left:-45%;width:28%;height:260%;background:#ffffff30;transform:rotate(25deg);transition:left .65s ease}
 .navbtn:hover:after{left:130%}
 .navbtn:hover,.nextbtn:hover{transform:translateY(-3px);filter:brightness(1.1)}
 .backbtn{background:#ffffff10;width:100%;margin-top:25px}
 .nextbtn{background:linear-gradient(135deg,#ff559b,#9854d7);margin-top:8px}
-.quote{
-  margin:22px 0 5px;padding:18px;border-radius:18px;
-  background:#ff75b514;border:1px solid #ff9bc933;
-  color:#ffe0ed;font-size:17px;line-height:2;font-weight:bold
-}
+.quote{margin:22px 0 5px;padding:18px;border-radius:18px;background:#ff75b514;border:1px solid #ff9bc933;color:#ffe0ed;font-size:17px;line-height:2;font-weight:bold}
 .footer{margin-top:30px;text-align:center;color:#cda9c2;font-size:12px}
-
 .message-form{margin-top:20px}
-.message-form label{
-  display:block;color:#ffe0ed;margin:0 0 9px;font-size:15px
-}
-.message-form textarea{
-  width:100%;min-height:150px;resize:vertical;padding:15px;
-  border:1px solid #ffacd044;border-radius:16px;outline:none;
-  background:#ffffff0d;color:#fff4fa;
-  font:inherit;font-size:15px;line-height:1.9
-}
+.message-form label{display:block;color:#ffe0ed;margin:0 0 9px;font-size:15px}
+.message-form textarea{width:100%;min-height:150px;resize:vertical;padding:15px;border:1px solid #ffacd044;border-radius:16px;outline:none;background:#ffffff0d;color:#fff4fa;font:inherit;font-size:15px;line-height:1.9}
 .message-form textarea::placeholder{color:#d9b8cf99}
-.message-form textarea:focus{
-  border-color:#ff8fbd;box-shadow:0 0 0 3px #ff8fbd1c
-}
+.message-form textarea:focus{border-color:#ff8fbd;box-shadow:0 0 0 3px #ff8fbd1c}
 .message-form button{width:100%}
 .form-hint{font-size:12px;color:#d9b8cf;text-align:center;margin-top:12px}
-
 .duration-intro{text-align:center;color:#f6dce9;margin-bottom:20px}
-.duration-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:9px;margin:24px 0
-}
-.duration-unit{
-  padding:16px 7px;border-radius:16px;
-  background:#ffffff10;border:1px solid #ffacd033;text-align:center
-}
-.duration-number{
-  display:block;font-size:clamp(23px,6vw,34px);
-  font-weight:bold;color:#ffacd0;font-variant-numeric:tabular-nums
-}
+.duration-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:24px 0}
+.duration-unit{padding:16px 7px;border-radius:16px;background:#ffffff10;border:1px solid #ffacd033;text-align:center}
+.duration-number{display:block;font-size:clamp(23px,6vw,34px);font-weight:bold;color:#ffacd0;font-variant-numeric:tabular-nums}
 .duration-label{display:block;margin-top:7px;font-size:12px;color:#e7cddd}
 .duration-note{text-align:center;font-size:13px;color:#d9b8cf}
-
-/* لعبة الأسئلة */
-.quiz-box{
-  margin-top:20px;padding:18px;
-  border:1px solid #ffacd033;background:#ffffff09;border-radius:20px
-}
+.quiz-box{margin-top:20px;padding:18px;border:1px solid #ffacd033;background:#ffffff09;border-radius:20px}
 .quiz-progress{color:#e7cddd;font-size:13px;margin-bottom:15px}
-.quiz-question{
-  color:#fff0f7;font-size:18px;line-height:1.9;margin-bottom:18px
-}
+.quiz-question{color:#fff0f7;font-size:18px;line-height:1.9;margin-bottom:18px}
 .quiz-options{display:grid;gap:10px}
-.quiz-option{
-  width:100%;padding:13px;border-radius:13px;
-  border:1px solid #ffffff25;background:#ffffff0c;
-  color:white;font:inherit;cursor:pointer;text-align:right;
-  transition:.2s;line-height:1.7
-}
-.quiz-option:hover:not(:disabled){
-  background:#ff75b522;border-color:#ff8fbd
-}
+.quiz-option{width:100%;padding:13px;border-radius:13px;border:1px solid #ffffff25;background:#ffffff0c;color:white;font:inherit;cursor:pointer;text-align:right;transition:.2s;line-height:1.7}
+.quiz-option:hover:not(:disabled){background:#ff75b522;border-color:#ff8fbd}
 .quiz-option:disabled{cursor:default;opacity:1}
-.quiz-option.correct{
-  background:#237a4b44;border-color:#50d890
-}
-.quiz-option.wrong{
-  background:#a52d4544;border-color:#ff647c
-}
-.quiz-feedback{
-  margin-top:15px;padding:13px;border-radius:13px;
-  background:#ffffff0d;line-height:1.9;color:#ffe0ed
-}
-.quiz-result{
-  text-align:center;padding:20px;border-radius:18px;
-  background:#ff75b514;border:1px solid #ff9bc933
-}
-.quiz-result strong{
-  display:block;color:#ffacd0;font-size:32px;margin:12px
-}
+.quiz-option.correct{background:#237a4b44;border-color:#50d890}
+.quiz-option.wrong{background:#a52d4544;border-color:#ff647c}
+.quiz-feedback{margin-top:15px;padding:13px;border-radius:13px;background:#ffffff0d;line-height:1.9;color:#ffe0ed}
+.quiz-result{text-align:center;padding:20px;border-radius:18px;background:#ff75b514;border:1px solid #ff9bc933}
+.quiz-result strong{display:block;color:#ffacd0;font-size:32px;margin:12px}
 [hidden]{display:none!important}
-
-/* لعبة الصناديق */
-.boxes-intro{
-  text-align:center;
-  color:#f6dce9;
-  margin-bottom:20px;
-}
-.boxes-grid{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:12px;
-  margin:28px 0;
-}
-.gift-box{
-  aspect-ratio:1;
-  border:1px solid #ffacd044;
-  border-radius:17px;
-  background:linear-gradient(145deg,#733c83,#382044);
-  color:white;
-  font-size:clamp(25px,7vw,38px);
-  cursor:pointer;
-  box-shadow:0 7px 20px #0003;
-  transition:transform .25s,filter .25s;
-}
-.gift-box:hover:not(:disabled){
-  transform:translateY(-5px) scale(1.04);
-  filter:brightness(1.2);
-}
+.boxes-intro{text-align:center;color:#f6dce9;margin-bottom:20px}
+.boxes-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:28px 0}
+.gift-box{aspect-ratio:1;border:1px solid #ffacd044;border-radius:17px;background:linear-gradient(145deg,#733c83,#382044);color:white;font-size:clamp(25px,7vw,38px);cursor:pointer;box-shadow:0 7px 20px #0003;transition:transform .25s,filter .25s}
+.gift-box:hover:not(:disabled){transform:translateY(-5px) scale(1.04);filter:brightness(1.2)}
 .gift-box:disabled{cursor:default;opacity:.8}
-.gift-box.opened{
-  background:#ffffff12;
-  border-color:#ff8fbd77;
-  animation:boxOpen .5s ease;
-}
-@keyframes boxOpen{
-  0%{transform:scale(.8) rotate(-8deg)}
-  60%{transform:scale(1.15) rotate(5deg)}
-  100%{transform:scale(1)}
-}
-.box-feedback{
-  min-height:90px;
-  padding:18px;
-  margin-top:15px;
-  border-radius:18px;
-  background:#ff75b514;
-  border:1px solid #ff9bc933;
-  text-align:center;
-  color:#ffe0ed;
-  line-height:2;
-}
-.box-final{
-  color:#ffacd0;
-  font-size:23px;
-  font-weight:bold;
-  line-height:2;
-  animation:textReveal .7s ease both;
-}
+.gift-box.opened{background:#ffffff12;border-color:#ff8fbd77;animation:boxOpen .5s ease}
+@keyframes boxOpen{0%{transform:scale(.8) rotate(-8deg)}60%{transform:scale(1.15) rotate(5deg)}100%{transform:scale(1)}}
+.box-feedback{min-height:90px;padding:18px;margin-top:15px;border-radius:18px;background:#ff75b514;border:1px solid #ff9bc933;text-align:center;color:#ffe0ed;line-height:2}
+.box-final{color:#ffacd0;font-size:23px;font-weight:bold;line-height:2;animation:textReveal .7s ease both}
 .box-reset{width:100%;margin-top:12px}
+.star-intro{text-align:center;color:#f6dce9;margin-bottom:20px}
+.wish-stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:330px;margin:30px auto;justify-items:center}
+.wish-star{width:75px;height:75px;border:1px solid #ffacd044;border-radius:50%;background:radial-gradient(circle,#ffffff16,#ffffff05);color:#ffdf83;font-size:43px;cursor:pointer;text-shadow:0 0 12px #ffd66b;box-shadow:0 0 20px #ffcf6b18;transition:transform .3s,background .3s,box-shadow .3s;animation:wishGlow 2.2s ease-in-out infinite alternate}
+.wish-star:hover{transform:scale(1.17) rotate(12deg);background:#ffcf6b20;box-shadow:0 0 28px #ffcf6b66}
+.wish-star.selected{background:#ffcf6b25;border-color:#ffdf83;transform:scale(1.12)}
+@keyframes wishGlow{from{filter:drop-shadow(0 0 3px #ffcf6b)}to{filter:drop-shadow(0 0 13px #ff8fbd)}}
+.wish-result{min-height:115px;padding:20px;margin:20px 0;border-radius:18px;border:1px solid #ffacd044;background:linear-gradient(135deg,#ff75b514,#b77aff12);color:#ffe0ed;font-size:16px;line-height:2.1;text-align:center;display:grid;place-items:center;opacity:1;transition:opacity .3s ease}
+.wish-result.show{animation:wishReveal .6s ease both}
+@keyframes wishReveal{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.wish-hint{text-align:center;color:#d9b8cf;font-size:13px}
 
-/* صفحة أمنية في نجمة */
-.star-intro{
-  text-align:center;
-  color:#f6dce9;
-  margin-bottom:20px;
-}
-.wish-stars{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-  max-width:330px;
-  margin:30px auto;
-  justify-items:center;
-}
-.wish-star{
-  width:75px;
-  height:75px;
-  border:1px solid #ffacd044;
-  border-radius:50%;
-  background:radial-gradient(circle,#ffffff16,#ffffff05);
-  color:#ffdf83;
-  font-size:43px;
-  cursor:pointer;
-  text-shadow:0 0 12px #ffd66b;
-  box-shadow:0 0 20px #ffcf6b18;
-  transition:transform .3s,background .3s,box-shadow .3s;
-  animation:wishGlow 2.2s ease-in-out infinite alternate;
-}
-.wish-star:hover{
-  transform:scale(1.17) rotate(12deg);
-  background:#ffcf6b20;
-  box-shadow:0 0 28px #ffcf6b66;
-}
-.wish-star.selected{
-  background:#ffcf6b25;
-  border-color:#ffdf83;
-  transform:scale(1.12);
-}
-@keyframes wishGlow{
-  from{filter:drop-shadow(0 0 3px #ffcf6b)}
-  to{filter:drop-shadow(0 0 13px #ff8fbd)}
-}
-.wish-result{
-  min-height:115px;
-  padding:20px;
-  margin:20px 0;
-  border-radius:18px;
-  border:1px solid #ffacd044;
-  background:linear-gradient(135deg,#ff75b514,#b77aff12);
-  color:#ffe0ed;
-  font-size:16px;
-  line-height:2.1;
-  text-align:center;
-  display:grid;
-  place-items:center;
-  opacity:1;
-  transition:opacity .3s ease;
-}
-.wish-result.show{
-  animation:wishReveal .6s ease both;
-}
-@keyframes wishReveal{
-  from{opacity:0;transform:translateY(10px) scale(.97)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-.wish-hint{
-  text-align:center;
-  color:#d9b8cf;
-  font-size:13px;
-}
-
-.float-heart{
-  position:absolute;bottom:-35px;color:#ff8fbd88;
-  animation:rise linear forwards
-}
-@keyframes rise{
-  to{transform:translateY(-110vh) rotate(35deg);opacity:0}
-}
+/* لعبة الكنز */
+.treasure-box{margin-top:20px;padding:18px;border:1px solid #ffacd033;background:#ffffff09;border-radius:20px}
+.treasure-stage{color:#ffacd0;font-size:14px;margin-bottom:12px}
+.treasure-progress{height:9px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:15px 0 22px}
+.treasure-fill{height:100%;width:20%;background:linear-gradient(90deg,#ff559b,#b77aff);border-radius:20px;transition:width .4s ease}
+.treasure-question{color:#fff0f7;font-size:18px;line-height:2;margin-bottom:18px}
+.treasure-input{width:100%;padding:15px;border-radius:14px;border:1px solid #ffacd044;outline:none;background:#ffffff0d;color:white;font:inherit;font-size:16px;margin-bottom:12px}
+.treasure-input:focus{border-color:#ff8fbd;box-shadow:0 0 0 3px #ff8fbd1c}
+.treasure-input::placeholder{color:#d9b8cf99}
+.treasure-feedback{padding:13px;border-radius:13px;background:#ffffff0d;color:#ffe0ed;line-height:2;margin-top:12px;min-height:48px}
+.treasure-success{text-align:center;padding:20px;border-radius:18px;background:#ff75b514;border:1px solid #ff9bc933;color:#ffe0ed;line-height:2.2}
+.treasure-actions{display:grid;gap:8px}
 @media(max-width:420px){
-  body{padding:12px}
-  .shell{min-height:580px;padding:22px 17px;border-radius:24px}
-  .navgrid{gap:9px}
-  .navbtn{font-size:14px;padding:14px 8px}
-  p{font-size:15px}
-  .duration-grid{gap:6px}
-  .duration-unit{padding:13px 4px}
-  .duration-label{font-size:11px}
-  .boxes-grid{gap:8px}
-  .gift-box{border-radius:13px}
-  .wish-stars{gap:12px}
-  .wish-star{width:65px;height:65px;font-size:38px}
+body{padding:12px}
+.shell{min-height:580px;padding:22px 17px;border-radius:24px}
+.navgrid{gap:9px}
+.navbtn{font-size:14px;padding:14px 8px}
+p{font-size:15px}
+.duration-grid{gap:6px}
+.duration-unit{padding:13px 4px}
+.duration-label{font-size:11px}
+.boxes-grid{gap:8px}
+.gift-box{border-radius:13px}
+.wish-stars{gap:12px}
+.wish-star{width:65px;height:65px;font-size:38px}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important
-  }
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 
@@ -374,556 +139,575 @@ p{font-size:16px;line-height:2.15;color:var(--muted);margin:0 0 14px}
 <div class="hearts" id="hearts"></div>
 
 <main class="shell">
-  <div class="topline">
-    <div class="brand">♡ حكاية صغيرة لشوشو</div>
-    <div class="counter" id="counter">الرئيسية</div>
-  </div>
+<div class="topline">
+<div class="brand">♡ حكاية صغيرة لشوشو</div>
+<div class="counter" id="counter">الرئيسية</div>
+</div>
 
-  <!-- الرئيسية -->
-  <section class="page active" id="home">
-    <div class="symbol">♡</div>
-    <h1>إلى شوشو ❤️</h1>
-    <p class="lead">عملتلك المكان ده مخصوص عشانك، وكل صفحة فيه وراها كلام من قلبي ليكي.</p>
-    <p>خدي وقتك واتصفحي براحتك… دي شوية كلمات نفسي توصلك.</p>
-    <div class="rule"></div>
-    <h2>اختاري صفحة نبدأ بيها</h2>
-    <div class="navgrid">
-      <button class="navbtn" onclick="openPage('love')">ليه بحبك؟ 💗</button>
-      <button class="navbtn" onclick="openPage('message')">رسالة ليكي 💌</button>
-      <button class="navbtn" onclick="openPage('dream')">أمنياتي معاكي 🏡</button>
-      <button class="navbtn" onclick="openPage('surprise')">المفاجأة 🎁</button>
-      <button class="navbtn" onclick="openPage('duration')">حكايتنا من البداية ⏳</button>
-      <button class="navbtn" onclick="openPage('letter')">كلمة ليا 💌</button>
-      <button class="navbtn" onclick="openPage('quiz')">قد إيه تعرفيني؟ 🎯</button>
-      <button class="navbtn" onclick="openPage('boxes')">اختاري صندوقك 🎁</button>
-      <button class="navbtn" onclick="openPage('starWish')">أمنية في نجمة ⭐</button>
-    </div>
-    <div class="footer">اتعمل بكل الحب إلى شوشو ♡</div>
-  </section>
+<section class="page active" id="home">
+<div class="symbol">♡</div>
+<h1>إلى شوشو ❤️</h1>
+<p class="lead">عملتلك المكان ده مخصوص عشانك، وكل صفحة فيه وراها كلام من قلبي ليكي.</p>
+<p>خدي وقتك واتصفحي براحتك… دي شوية كلمات نفسي توصلك.</p>
+<div class="rule"></div>
+<h2>اختاري صفحة نبدأ بيها</h2>
+<div class="navgrid">
+<button class="navbtn" onclick="openPage('love')">ليه بحبك؟ 💗</button>
+<button class="navbtn" onclick="openPage('message')">رسالة ليكي 💌</button>
+<button class="navbtn" onclick="openPage('dream')">أمنياتي معاكي 🏡</button>
+<button class="navbtn" onclick="openPage('surprise')">المفاجأة 🎁</button>
+<button class="navbtn" onclick="openPage('duration')">حكايتنا من البداية ⏳</button>
+<button class="navbtn" onclick="openPage('letter')">كلمة ليا 💌</button>
+<button class="navbtn" onclick="openPage('quiz')">قد إيه تعرفيني؟ 🎯</button>
+<button class="navbtn" onclick="openPage('boxes')">اختاري صندوقك 🎁</button>
+<button class="navbtn" onclick="openPage('starWish')">أمنية في نجمة ⭐</button>
+<button class="navbtn" onclick="openPage('treasure')">رحلة البحث عن الكنز 🔐</button>
+</div>
+<div class="footer">اتعمل بكل الحب إلى شوشو ♡</div>
+</section>
 
-  <!-- ليه بحبك -->
-  <section class="page" id="love">
-    <div class="symbol">💗</div>
-    <h1>ليه بحبك يا شوشو؟</h1>
-    <p>أنا مش عارف أحددلك بداية إحساسي ناحيتك، بس كل اللي أعرفه إنك من الناس القليلة اللي حسيت معاهم بحاجة مختلفة.</p>
-    <p>من أول ما عرفتك حسيت إني مرتاحلك، وإن قلبي اتطمن لوجودك من غير ما أحتاج أبرر لنفسي السبب.</p>
-    <p>فيكي حاجة مش شبه حد، حاجة خلتني أحس إن الكلام معاكي سهل، وإن وجودك لوحده كفاية يخلّي يومي أحلى.</p>
-    <p>أنا بحبك عشان بقيتي قريبة من قلبي بطريقة مش عارف أوصفها، عشان بقيت أحب أشاركك تفاصيل يومي، وأحكيلك عن الحاجات الصغيرة قبل الكبيرة.</p>
-    <p>بحب إحساسي وأنا بتكلم معاكي، وبحب إنك بقيتي شخص وجوده بيفرق معايا، وإن مجرد رسالة منك ممكن ترسم ابتسامة على وشي.</p>
-    <p>يمكن مش بعرف أعبّر عن كل اللي جوايا، ويمكن ساعات كلامي ميكونش كفاية، بس صدقيني إنتِ ليكي مكانة خاصة عندي.</p>
-    <div class="quote">أنا محبتكيش عشان سبب واحد، أنا حبيتك عشان وسط كل الناس حسيت إن قلبي ارتاح ليكي إنتِ. ❤️</div>
-    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
-  </section>
+<section class="page" id="love">
+<div class="symbol">💗</div>
+<h1>ليه بحبك يا شوشو؟</h1>
+<p>أنا مش عارف أحددلك بداية إحساسي ناحيتك، بس كل اللي أعرفه إنك من الناس القليلة اللي حسيت معاهم بحاجة مختلفة.</p>
+<p>من أول ما عرفتك حسيت إني مرتاحلك، وإن قلبي اتطمن لوجودك من غير ما أحتاج أبرر لنفسي السبب.</p>
+<p>فيكي حاجة مش شبه حد، حاجة خلتني أحس إن الكلام معاكي سهل، وإن وجودك لوحده كفاية يخلّي يومي أحلى.</p>
+<p>أنا بحبك عشان بقيتي قريبة من قلبي بطريقة مش عارف أوصفها، عشان بقيت أحب أشاركك تفاصيل يومي، وأحكيلك عن الحاجات الصغيرة قبل الكبيرة.</p>
+<p>بحب إحساسي وأنا بتكلم معاكي، وبحب إنك بقيتي شخص وجوده بيفرق معايا، وإن مجرد رسالة منك ممكن ترسم ابتسامة على وشي.</p>
+<p>يمكن مش بعرف أعبّر عن كل اللي جوايا، ويمكن ساعات كلامي ميكونش كفاية، بس صدقيني إنتِ ليكي مكانة خاصة عندي.</p>
+<div class="quote">أنا محبتكيش عشان سبب واحد، أنا حبيتك عشان وسط كل الناس حسيت إن قلبي ارتاح ليكي إنتِ. ❤️</div>
+<button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+</section>
 
-  <!-- رسالة ليكي -->
-  <section class="page" id="message">
-    <div class="symbol">💌</div>
-    <h1>رسالة مخصوص ليكي</h1>
-    <p>يمكن مش كل مرة بعرف أقولك اللي جوايا، بس في حاجات كتير نفسي تعرفيها.</p>
-    <p>أنا مبسوط إنك بقيتي جزء من أيامي، ومبسوط إني لقيت شخص أقدر أتكلم معاه بعفوية ومن غير ما أفكر كتير في كل كلمة بقولها.</p>
-    <p>عاوزك تعرفي إنك مش مطالبة تكوني مثالية، ولا إنك تكوني مبسوطة طول الوقت، أنا مقدّر إن ليكي أيام حلوة وأيام صعبة، ونفسي أكون موجود أسمعك وأفهمك وأساندك.</p>
-    <p>مش عاوزك تشيلي هم إنك تحكيلي عن حاجة مضايقاكي، ولا تخافي تكوني على طبيعتك.</p>
-    <p>كل اللي أتمناه إنك تفضلي بخير، وإنك تعرفي دايمًا إن ليكي حد بيتمنالك السعادة من قلبه.</p>
-    <div class="quote">وجودك في حياتي مش تفصيلة عابرة يا شوشو، إنتِ بقيتي من أجمل الحاجات اللي حصلتلي. ❤️</div>
-    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
-  </section>
+<section class="page" id="message">
+<div class="symbol">💌</div>
+<h1>رسالة مخصوص ليكي</h1>
+<p>يمكن مش كل مرة بعرف أقولك اللي جوايا، بس في حاجات كتير نفسي تعرفيها.</p>
+<p>أنا مبسوط إنك بقيتي جزء من أيامي، ومبسوط إني لقيت شخص أقدر أتكلم معاه بعفوية ومن غير ما أفكر كتير في كل كلمة بقولها.</p>
+<p>عاوزك تعرفي إنك مش مطالبة تكوني مثالية، ولا إنك تكوني مبسوطة طول الوقت، أنا مقدّر إن ليكي أيام حلوة وأيام صعبة، ونفسي أكون موجود أسمعك وأفهمك وأساندك.</p>
+<p>مش عاوزك تشيلي هم إنك تحكيلي عن حاجة مضايقاكي، ولا تخافي تكوني على طبيعتك.</p>
+<p>كل اللي أتمناه إنك تفضلي بخير، وإنك تعرفي دايمًا إن ليكي حد بيتمنالك السعادة من قلبه.</p>
+<div class="quote">وجودك في حياتي مش تفصيلة عابرة يا شوشو، إنتِ بقيتي من أجمل الحاجات اللي حصلتلي. ❤️</div>
+<button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+</section>
 
-  <!-- أمنياتي معاكي -->
-  <section class="page" id="dream">
-    <div class="symbol">🏡</div>
-    <h1>أمنياتي معاكي</h1>
-    <p>عارفة إيه أكتر حاجة بتمنى تحصل؟</p>
-    <p>إني في يوم من الأيام أشوفك جنبي، ونكون حققنا حلمنا، وربنا جمعنا في الحلال، وبقينا لبعض بالحلال.</p>
-    <p>نفسي نتجوز ونبني بيت صغير يكون عالمنا الخاص، بيت مليان حب وراحة وطمأنينة، وكل ركن فيه يحكي حكاية من حكاياتنا.</p>
-    <p>نفسي أصحى كل يوم وألاقيكي جنبي، وأسألك عن يومك، ونشارك بعض تفاصيل حياتنا، ونضحك على أبسط الحاجات، ونعدّي أي صعوبة وإحنا سوا.</p>
-    <p>نفسي أحقق معاكي كل أمنياتك، وأشوف عينيكي فرحانة، وأكون سبب في سعادتك، وأفضل أشجعك لحد ما توصلي لكل حاجة بتحلمي بيها.</p>
-    <p>مش بوعدك إن الحياة هتكون من غير صعوبات، لكن بتمنى نكون دايمًا إيد واحدة، نساند بعض ونفهم بعض ونختار بعض كل يوم.</p>
-    <p>ونفسي لما نكبر ونفتكر بداية حكايتنا، نبتسم ونقول: الحمد لله إن ربنا جمعنا وكتب لنا نكون لبعض.</p>
-    <div class="quote">كل اللي بتمناه إن بيتنا في يوم من الأيام يبقى أجمل مكان نرجعله، وإنك تكوني شريكتي في كل تفاصيل العمر. ❤️</div>
-    <p>ربنا يكتبك من نصيبي يا شوشو، ويجمعنا في الحلال على خير.</p>
-    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
-  </section>
+<section class="page" id="dream">
+<div class="symbol">🏡</div>
+<h1>أمنياتي معاكي</h1>
+<p>عارفة إيه أكتر حاجة بتمنى تحصل؟</p>
+<p>إني في يوم من الأيام أشوفك جنبي، ونكون حققنا حلمنا، وربنا جمعنا في الحلال، وبقينا لبعض بالحلال.</p>
+<p>نفسي نتجوز ونبني بيت صغير يكون عالمنا الخاص، بيت مليان حب وراحة وطمأنينة، وكل ركن فيه يحكي حكاية من حكاياتنا.</p>
+<p>نفسي أصحى كل يوم وألاقيكي جنبي، وأسألك عن يومك، ونشارك بعض تفاصيل حياتنا، ونضحك على أبسط الحاجات، ونعدّي أي صعوبة وإحنا سوا.</p>
+<p>نفسي أحقق معاكي كل أمنياتك، وأشوف عينيكي فرحانة، وأكون سبب في سعادتك، وأفضل أشجعك لحد ما توصلي لكل حاجة بتحلمي بيها.</p>
+<p>مش بوعدك إن الحياة هتكون من غير صعوبات، لكن بتمنى نكون دايمًا إيد واحدة، نساند بعض ونفهم بعض ونختار بعض كل يوم.</p>
+<p>ونفسي لما نكبر ونفتكر بداية حكايتنا، نبتسم ونقول: الحمد لله إن ربنا جمعنا وكتب لنا نكون لبعض.</p>
+<div class="quote">كل اللي بتمناه إن بيتنا في يوم من الأيام يبقى أجمل مكان نرجعله، وإنك تكوني شريكتي في كل تفاصيل العمر. ❤️</div>
+<p>ربنا يكتبك من نصيبي يا شوشو، ويجمعنا في الحلال على خير.</p>
+<button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+</section>
 
-  <!-- المفاجأة القديمة -->
-  <section class="page" id="surprise">
-    <div class="symbol">🎁</div>
-    <h1>حاجة أخيرة عاوز أقولها ليكي</h1>
-    <p>لو وصلتي لحد هنا، فعاوزك تعرفي إن كل كلمة في الموقع ده اتكتبت مخصوص عشانك.</p>
-    <p>يمكن الموقع مجرد صفحات وكلام، لكن ورا كل صفحة إحساس حقيقي، ورا كل كلمة أمنية نفسي تتحقق.</p>
-    <p>أنا مش عارف المستقبل مخبيلنا إيه، لكن كل اللي بتمناه إن ربنا يكتب لنا الخير، وإن الأيام الجاية تكون أجمل، وإننا نفضل سبب في سعادة بعض.</p>
-    <p>شكرًا إنك دخلتي حياتي، وشكرًا على كل لحظة حلوة كنتِ سبب فيها.</p>
-    <div class="quote">ولو كان ليا أمنية واحدة أكررها كل يوم، فهي إن ربنا يجمعني بيكي في الحلال، وأفضل أشوف ضحكتك طول العمر. ❤️</div>
-    <h2 style="margin-top:22px">بحبك يا شوشو ❤️</h2>
-    <button class="backbtn" onclick="openPage('home')">↩ ارجعي شوفي الصفحات تاني</button>
-  </section>
+<section class="page" id="surprise">
+<div class="symbol">🎁</div>
+<h1>حاجة أخيرة عاوز أقولها ليكي</h1>
+<p>لو وصلتي لحد هنا، فعاوزك تعرفي إن كل كلمة في الموقع ده اتكتبت مخصوص عشانك.</p>
+<p>يمكن الموقع مجرد صفحات وكلام، لكن ورا كل صفحة إحساس حقيقي، ورا كل كلمة أمنية نفسي تتحقق.</p>
+<p>أنا مش عارف المستقبل مخبيلنا إيه، لكن كل اللي بتمناه إن ربنا يكتب لنا الخير، وإن الأيام الجاية تكون أجمل، وإننا نفضل سبب في سعادة بعض.</p>
+<p>شكرًا إنك دخلتي حياتي، وشكرًا على كل لحظة حلوة كنتِ سبب فيها.</p>
+<div class="quote">ولو كان ليا أمنية واحدة أكررها كل يوم، فهي إن ربنا يجمعني بيكي في الحلال، وأفضل أشوف ضحكتك طول العمر. ❤️</div>
+<h2 style="margin-top:22px">بحبك يا شوشو ❤️</h2>
+<button class="backbtn" onclick="openPage('home')">↩ ارجعي شوفي الصفحات تاني</button>
+</section>
 
-  <!-- عداد المدة -->
-  <section class="page" id="duration">
-    <div class="symbol">⏳</div>
-    <h1>حكايتنا من البداية</h1>
-    <p class="duration-intro">من يوم 24 نوفمبر 2026 بدأت حكاية ليها مكانة خاصة في قلبي… ودي مدتها لحد دلوقتي. ❤️</p>
-    <div class="duration-grid" aria-live="off">
-      <div class="duration-unit"><span class="duration-number" id="duration-days">0</span><span class="duration-label">يوم</span></div>
-      <div class="duration-unit"><span class="duration-number" id="duration-hours">0</span><span class="duration-label">ساعة</span></div>
-      <div class="duration-unit"><span class="duration-number" id="duration-minutes">0</span><span class="duration-label">دقيقة</span></div>
-      <div class="duration-unit"><span class="duration-number" id="duration-seconds">0</span><span class="duration-label">ثانية</span></div>
-    </div>
-    <p class="duration-note">كل ثانية بتعدّي بتضيف لحكايتنا وقت وذكرى جديدة… ❤️</p>
-    <div class="quote">
-      ربنا يديمنا لبعض ومع بعض طول الوقت، ويخلّي وجودنا في حياة بعض نعمة ما نفقدهاش أبدًا. ❤️
-      <br><br>
-      يا رب ما يكونش فيه أي حاجة تقدر تفرّقنا عن بعض مهما كانت، واكتب لنا دايمًا الخير والراحة والطمأنينة.
-      <br><br>
-      يا رب احفظها من كل سوء، وفرّح قلبها، وحقق لها كل اللي بتتمناه، وابعد عنها الحزن والتعب.
-      <br><br>
-      يا رب ارزقنا الصبر والتفاهم، وخلّي بينا مودة ورحمة، وعلّمنا نعدّي أي خلاف بالحُب والاحترام.
-      <br><br>
-      ويا رب لو إحنا خير لبعض، قرّب بينا في الحلال، واجمعنا على خير، واكتب لنا أيام جاية أجمل من كل اللي فات.
-      <br><br>
-      اللهم أدم علينا نعمة وجودنا في حياة بعض، واجعل القادم أجمل، ولا تحرمنا من فرحة نتمناها سوا. 🤍
-    </div>
-    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
-  </section>
+<section class="page" id="duration">
+<div class="symbol">⏳</div>
+<h1>حكايتنا من البداية</h1>
+<p class="duration-intro">من يوم 24 نوفمبر 2026 بدأت حكاية ليها مكانة خاصة في قلبي… ودي مدتها لحد دلوقتي. ❤️</p>
+<div class="duration-grid">
+<div class="duration-unit"><span class="duration-number" id="duration-days">0</span><span class="duration-label">يوم</span></div>
+<div class="duration-unit"><span class="duration-number" id="duration-hours">0</span><span class="duration-label">ساعة</span></div>
+<div class="duration-unit"><span class="duration-number" id="duration-minutes">0</span><span class="duration-label">دقيقة</span></div>
+<div class="duration-unit"><span class="duration-number" id="duration-seconds">0</span><span class="duration-label">ثانية</span></div>
+</div>
+<p class="duration-note">كل ثانية بتعدّي بتضيف لحكايتنا وقت وذكرى جديدة… ❤️</p>
+<div class="quote">
+ربنا يديمنا لبعض ومع بعض طول الوقت، ويخلّي وجودنا في حياة بعض نعمة ما نفقدهاش أبدًا. ❤️
+<br><br>يا رب ما يكونش فيه أي حاجة تقدر تفرّقنا عن بعض مهما كانت، واكتب لنا دايمًا الخير والراحة والطمأنينة.
+<br><br>يا رب احفظها من كل سوء، وفرّح قلبها، وحقق لها كل اللي بتتمناه، وابعد عنها الحزن والتعب.
+<br><br>يا رب ارزقنا الصبر والتفاهم، وخلّي بينا مودة ورحمة، وعلّمنا نعدّي أي خلاف بالحُب والاحترام.
+<br><br>ويا رب لو إحنا خير لبعض، قرّب بينا في الحلال، واجمعنا على خير، واكتب لنا أيام جاية أجمل من كل اللي فات.
+<br><br>اللهم أدم علينا نعمة وجودنا في حياة بعض، واجعل القادم أجمل، ولا تحرمنا من فرحة نتمناها سوا. 🤍
+</div>
+<button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+</section>
 
-  <!-- كلمة ليا -->
-  <section class="page" id="letter">
-    <div class="symbol">💌</div>
-    <h1>كلمة ليا</h1>
-    <p>نفسي أسمع منك كلمة من قلبك… اكتبيلي أي حاجة نفسك تقوليهالي، حتى لو كانت جملة صغيرة. هتكون ذكرى حلوة أحتفظ بيها. ❤️</p>
-    <form class="message-form" action="https://formsubmit.co/bugbounty0x0x@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="رسالة جديدة من شوشو 💌">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="true">
-      <label for="shosho-message">اكتبي كلمتك هنا:</label>
-      <textarea id="shosho-message" name="message" maxlength="2000" placeholder="فيه كلمة نفسي أقولها لك..." required></textarea>
-      <button class="nextbtn" type="submit">إرسال لعمار ❤️</button>
-      <p class="form-hint">رسالتك هتوصل على البريد المخصص لاستقبالها.</p>
-    </form>
-    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
-  </section>
+<section class="page" id="letter">
+<div class="symbol">💌</div>
+<h1>كلمة ليا</h1>
+<p>نفسي أسمع منك كلمة من قلبك… اكتبيلي أي حاجة نفسك تقوليهالي، حتى لو كانت جملة صغيرة. هتكون ذكرى حلوة أحتفظ بيها. ❤️</p>
+<form class="message-form" action="https://formsubmit.co/bugbounty0x0x@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="رسالة جديدة من شوشو 💌">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true">
+<label for="shosho-message">اكتبي كلمتك هنا:</label>
+<textarea id="shosho-message" name="message" maxlength="2000" placeholder="فيه كلمة نفسي أقولها لك..." required></textarea>
+<button class="nextbtn" type="submit">إرسال لعمار ❤️</button>
+<p class="form-hint">رسالتك هتوصل على البريد المخصص لاستقبالها.</p>
+</form>
+<button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+</section>
 
-  <!-- لعبة الأسئلة -->
-  <section class="page" id="quiz">
-    <div class="symbol">🎯</div>
-    <h1>قد إيه تعرفيني؟</h1>
-    <p>يلا نشوف شوشو عارفة عمار قد إيه! جاوبي على الأسئلة واختبري معلوماتك عنه. ❤️</p>
+<section class="page" id="quiz">
+<div class="symbol">🎯</div>
+<h1>قد إيه تعرفيني؟</h1>
+<p>يلا نشوف شوشو عارفة عمار قد إيه! جاوبي على الأسئلة واختبري معلوماتك عنه. ❤️</p>
+<div class="quiz-box" id="quiz-box">
+<div class="quiz-progress" id="quiz-progress">السؤال 1 من 3</div>
+<h2 class="quiz-question" id="quiz-question"></h2>
+<div class="quiz-options" id="quiz-options"></div>
+<div class="quiz-feedback" id="quiz-feedback" hidden></div>
+<button class="nextbtn" id="quiz-next" onclick="nextQuizQuestion()" hidden>السؤال التالي</button>
+</div>
+<div class="quiz-result" id="quiz-result" hidden>
+<h2>خلصتي الأسئلة! ❤️</h2>
+<p>نتيجتك يا شوشو:</p>
+<strong id="quiz-score"></strong>
+<p id="quiz-result-message"></p>
+<button class="nextbtn" onclick="restartQuiz()">حاولي تاني 🔄</button>
+</div>
+<button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+</section>
 
-    <div class="quiz-box" id="quiz-box">
-      <div class="quiz-progress" id="quiz-progress">السؤال 1 من 3</div>
-      <h2 class="quiz-question" id="quiz-question"></h2>
-      <div class="quiz-options" id="quiz-options"></div>
-      <div class="quiz-feedback" id="quiz-feedback" hidden></div>
-      <button class="nextbtn" id="quiz-next" onclick="nextQuizQuestion()" hidden>السؤال التالي</button>
-    </div>
+<section class="page" id="boxes">
+<div class="symbol">🎁</div>
+<h1>اختاري صندوقك</h1>
+<p class="boxes-intro">قدامك 10 صناديق، واحد بس فيهم مخبي مفاجأة مخصوصة ليكي. اختاري صندوق وشوفي حظك! 😂❤️</p>
+<div class="boxes-grid" id="boxes-grid"></div>
+<div class="box-feedback" id="box-feedback" aria-live="polite">يلا اختاري أول صندوق! 👀</div>
+<button class="nextbtn box-reset" id="box-reset" onclick="resetBoxes()" hidden>العبِي من جديد 🔄</button>
+<button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+</section>
 
-    <div class="quiz-result" id="quiz-result" hidden>
-      <h2>خلصتي الأسئلة! ❤️</h2>
-      <p>نتيجتك يا شوشو:</p>
-      <strong id="quiz-score"></strong>
-      <p id="quiz-result-message"></p>
-      <button class="nextbtn" onclick="restartQuiz()">حاولي تاني 🔄</button>
-    </div>
+<section class="page" id="starWish">
+<div class="symbol">⭐</div>
+<h1>أمنية في نجمة</h1>
+<p class="star-intro">اختاري نجمة من السما يا شوشو، يمكن تلاقي جواها أمنية حلوة ليكي. ❤️</p>
+<div class="wish-stars">
+<button class="wish-star" aria-label="النجمة الأولى" onclick="chooseStar(0)">✦</button>
+<button class="wish-star" aria-label="النجمة الثانية" onclick="chooseStar(1)">✧</button>
+<button class="wish-star" aria-label="النجمة الثالثة" onclick="chooseStar(2)">✦</button>
+<button class="wish-star" aria-label="النجمة الرابعة" onclick="chooseStar(3)">✧</button>
+<button class="wish-star" aria-label="النجمة الخامسة" onclick="chooseStar(4)">✦</button>
+<button class="wish-star" aria-label="النجمة السادسة" onclick="chooseStar(5)">✧</button>
+</div>
+<div class="wish-result" id="wishResult" aria-live="polite">اختاري نجمتك الأولى وشوفي الأمنية اللي مستخبية جواها. ⭐</div>
+<p class="wish-hint">كل نجمة جواها أمنية مختلفة ليكي ❤️</p>
+<button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+</section>
 
-    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
-  </section>
+<!-- صفحة رحلة البحث عن الكنز -->
+<section class="page" id="treasure">
+<div class="symbol">🔐</div>
+<h1>رحلة البحث عن الكنز</h1>
+<p>يا شوشو، قدامك 5 مراحل، وكل مرحلة فيها لغز أو تحدي. ركزي كويس، لأن كل إجابة صحيحة هتقربك من الكنز! ❤️</p>
 
-  <!-- لعبة الصناديق -->
-  <section class="page" id="boxes">
-    <div class="symbol">🎁</div>
-    <h1>اختاري صندوقك</h1>
-    <p class="boxes-intro">
-      قدامك 10 صناديق، واحد بس فيهم مخبي مفاجأة مخصوصة ليكي.
-      اختاري صندوق وشوفي حظك! 😂❤️
-    </p>
-    <div class="boxes-grid" id="boxes-grid"></div>
-    <div class="box-feedback" id="box-feedback" aria-live="polite">
-      يلا اختاري أول صندوق! 👀
-    </div>
-    <button class="nextbtn box-reset" id="box-reset" onclick="resetBoxes()" hidden>
-      العبِي من جديد 🔄
-    </button>
-    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
-  </section>
+<div class="treasure-box" id="treasure-game">
+<div class="treasure-stage" id="treasure-stage">المرحلة 1 من 5</div>
+<div class="treasure-progress"><div class="treasure-fill" id="treasure-fill"></div></div>
+<h2 class="treasure-question" id="treasure-question"></h2>
+<input class="treasure-input" id="treasure-input" type="text" placeholder="اكتبي إجابتك هنا..." autocomplete="off">
+<div class="treasure-actions">
+<button class="nextbtn" id="treasure-check" onclick="checkTreasureAnswer()">تأكيد الإجابة 🔐</button>
+<button class="nextbtn" id="treasure-next" onclick="nextTreasureStage()" hidden>المرحلة التالية ❤️</button>
+</div>
+<div class="treasure-feedback" id="treasure-feedback" aria-live="polite">مستعدة تبدأي؟ 👀</div>
+</div>
 
-  <!-- أمنية في نجمة -->
-  <section class="page" id="starWish">
-    <div class="symbol">⭐</div>
-    <h1>أمنية في نجمة</h1>
-    <p class="star-intro">
-      اختاري نجمة من السما يا شوشو، يمكن تلاقي جواها أمنية حلوة ليكي. ❤️
-    </p>
+<div class="treasure-success" id="treasure-final" hidden>
+<div class="symbol">🏆</div>
+<h2>مبروك يا شوشو! وصلتي للكنز! ❤️</h2>
+<p>بس عارفة إيه؟ الكنز الحقيقي مش مجرد جائزة أو مفاجأة.</p>
+<p>الكنز الحقيقي إن عمار يقدر يحقق أحلامه ويبني مستقبله، وينجح في المجال اللي بيحلم بيه، ويحقق كل اللي نفسه فيه.</p>
+<p>ومن أكبر أمنياته إنه يتزوجك ويبني معاكي بيت، ويكون بينكم حياة مليانة مودة ورحمة وتفاهم.</p>
+<p>نفسي أكون سبب في فرحتك، ونفضل نشجع بعض ونساعد بعض لحد ما نحقق أحلامنا.</p>
+<div class="quote">ولو هتسأليني عن أجمل كنز ممكن أكسبه في حياتي، فهقولك: إن ربنا يكتبلي الخير معاكي، ويجمعنا في الحلال. ❤️</div>
+<button class="nextbtn" onclick="restartTreasure()">ابدئي الرحلة من جديد 🔄</button>
+</div>
 
-    <div class="wish-stars">
-      <button class="wish-star" aria-label="النجمة الأولى" onclick="chooseStar(0)">✦</button>
-      <button class="wish-star" aria-label="النجمة الثانية" onclick="chooseStar(1)">✧</button>
-      <button class="wish-star" aria-label="النجمة الثالثة" onclick="chooseStar(2)">✦</button>
-      <button class="wish-star" aria-label="النجمة الرابعة" onclick="chooseStar(3)">✧</button>
-      <button class="wish-star" aria-label="النجمة الخامسة" onclick="chooseStar(4)">✦</button>
-      <button class="wish-star" aria-label="النجمة السادسة" onclick="chooseStar(5)">✧</button>
-    </div>
-
-    <div class="wish-result" id="wishResult" aria-live="polite">
-      اختاري نجمتك الأولى وشوفي الأمنية اللي مستخبية جواها. ⭐
-    </div>
-
-    <p class="wish-hint">كل نجمة جواها أمنية مختلفة ليكي ❤️</p>
-
-    <button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
-  </section>
+<button class="backbtn" onclick="openPage('home')">↩ رجوع للرئيسية</button>
+</section>
 
 </main>
 
 <script>
-const pageNames = {
-  home:"الرئيسية",
-  love:"ليه بحبك؟",
-  message:"رسالة ليكي",
-  dream:"أمنياتي معاكي",
-  surprise:"المفاجأة",
-  duration:"حكايتنا من البداية",
-  letter:"كلمة ليا",
-  quiz:"قد إيه تعرفيني؟",
-  boxes:"اختاري صندوقك",
-  starWish:"أمنية في نجمة"
+const pageNames={
+home:"الرئيسية",love:"ليه بحبك؟",message:"رسالة ليكي",
+dream:"أمنياتي معاكي",surprise:"المفاجأة",duration:"حكايتنا من البداية",
+letter:"كلمة ليا",quiz:"قد إيه تعرفيني؟",boxes:"اختاري صندوقك",
+starWish:"أمنية في نجمة",treasure:"رحلة البحث عن الكنز"
 };
 
-function openPage(id) {
-  document.querySelectorAll(".page").forEach(page =>
-    page.classList.remove("active")
-  );
-
-  const target = document.getElementById(id);
-  if (!target) return;
-
-  target.classList.remove("active");
-  void target.offsetWidth;
-  target.classList.add("active");
-
-  document.getElementById("counter").textContent = pageNames[id] || "";
-  window.scrollTo({top:0,behavior:"smooth"});
+function openPage(id){
+document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+const target=document.getElementById(id);
+if(!target)return;
+target.classList.remove("active");
+void target.offsetWidth;
+target.classList.add("active");
+document.getElementById("counter").textContent=pageNames[id]||"";
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* عداد المدة منذ 24 نوفمبر 2026، الساعة 00:00 بتوقيت السعودية */
-const storyStart = new Date("2026-11-24T00:00:00+03:00").getTime();
-
-function updateDuration() {
-  const now = Date.now();
-  const diff = now - storyStart;
-
-  if (diff < 0) {
-    ["duration-days","duration-hours","duration-minutes","duration-seconds"]
-      .forEach(id => document.getElementById(id).textContent = "—");
-    return;
-  }
-
-  const totalSeconds = Math.floor(diff / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  document.getElementById("duration-days").textContent = days.toLocaleString("en-US");
-  document.getElementById("duration-hours").textContent = String(hours).padStart(2,"0");
-  document.getElementById("duration-minutes").textContent = String(minutes).padStart(2,"0");
-  document.getElementById("duration-seconds").textContent = String(seconds).padStart(2,"0");
+/* عداد المدة */
+const storyStart=new Date("2026-11-24T00:00:00+03:00").getTime();
+function updateDuration(){
+const diff=Date.now()-storyStart;
+if(diff<0){
+["duration-days","duration-hours","duration-minutes","duration-seconds"].forEach(id=>document.getElementById(id).textContent="—");
+return;
+}
+const totalSeconds=Math.floor(diff/1000);
+const days=Math.floor(totalSeconds/86400);
+const hours=Math.floor((totalSeconds%86400)/3600);
+const minutes=Math.floor((totalSeconds%3600)/60);
+const seconds=totalSeconds%60;
+document.getElementById("duration-days").textContent=days.toLocaleString("en-US");
+document.getElementById("duration-hours").textContent=String(hours).padStart(2,"0");
+document.getElementById("duration-minutes").textContent=String(minutes).padStart(2,"0");
+document.getElementById("duration-seconds").textContent=String(seconds).padStart(2,"0");
 }
 updateDuration();
 setInterval(updateDuration,1000);
 
 /* القلوب المتحركة */
-function makeHeart() {
-  const heart = document.createElement("span");
-  heart.className = "float-heart";
-  heart.textContent = Math.random() > .5 ? "♡" : "♥️";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (14 + Math.random() * 20) + "px";
-  heart.style.animationDuration = (6 + Math.random() * 5) + "s";
-  document.getElementById("hearts").appendChild(heart);
-  setTimeout(() => heart.remove(),11500);
+function makeHeart(){
+const heart=document.createElement("span");
+heart.className="float-heart";
+heart.textContent=Math.random()>.5?"♡":"♥️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(14+Math.random()*20)+"px";
+heart.style.animationDuration=(6+Math.random()*5)+"s";
+document.getElementById("hearts").appendChild(heart);
+setTimeout(()=>heart.remove(),11500);
 }
 setInterval(makeHeart,850);
 
 /* النجوم الخلفية */
-const starsLayer = document.getElementById("stars");
-for (let i = 0; i < 38; i++) {
-  const star = document.createElement("span");
-  star.className = "star";
-  star.style.left = Math.random() * 100 + "vw";
-  star.style.top = Math.random() * 100 + "vh";
-  star.style.animationDelay = Math.random() * 3 + "s";
-  star.style.animationDuration = (2 + Math.random() * 2.5) + "s";
-  starsLayer.appendChild(star);
+const starsLayer=document.getElementById("stars");
+for(let i=0;i<38;i++){
+const star=document.createElement("span");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+star.style.animationDelay=Math.random()*3+"s";
+star.style.animationDuration=(2+Math.random()*2.5)+"s";
+starsLayer.appendChild(star);
 }
 
 /* اللمعات */
-function makeSparkle() {
-  const sparkle = document.createElement("span");
-  sparkle.className = "sparkle";
-  sparkle.textContent = Math.random() > .5 ? "✦" : "✧";
-  sparkle.style.left = (5 + Math.random() * 90) + "vw";
-  sparkle.style.top = (12 + Math.random() * 76) + "vh";
-  sparkle.style.fontSize = (10 + Math.random() * 12) + "px";
-  document.body.appendChild(sparkle);
-  setTimeout(() => sparkle.remove(),1300);
+function makeSparkle(){
+const sparkle=document.createElement("span");
+sparkle.className="sparkle";
+sparkle.textContent=Math.random()>.5?"✦":"✧";
+sparkle.style.left=(5+Math.random()*90)+"vw";
+sparkle.style.top=(12+Math.random()*76)+"vh";
+sparkle.style.fontSize=(10+Math.random()*12)+"px";
+document.body.appendChild(sparkle);
+setTimeout(()=>sparkle.remove(),1300);
 }
 setInterval(makeSparkle,1250);
 
-/* أسئلة عمار */
-const quizQuestions = [
-  {
-    question:"إيه المجال اللي عمار نفسه يشتغل فيه؟",
-    options:[
-      "Web Developer",
-      "Bug Bounty Hunter",
-      "UI/UX Designer",
-      "Game Developer"
-    ],
-    answer:1,
-    explanation:"عمار نفسه يبقى Bug Bounty Hunter ويكتشف الثغرات الأمنية."
-  },
-  {
-    question:"إيه الكلية اللي عمار نفسه يدخلها مستقبلًا؟",
-    options:[
-      "كلية الطب",
-      "كلية الهندسة",
-      "حاسبات ومعلومات – ذكاء اصطناعي",
-      "كلية التجارة"
-    ],
-    answer:2,
-    explanation:"عمار طموحه يدخل حاسبات ومعلومات ويتجه لمجال الذكاء الاصطناعي."
-  },
-  {
-    question:"إيه الحاجة اللي عمار نفسه يحققها في المستقبل؟",
-    options:[
-      "يبقى Bug Bounty Hunter محترف وينجح في المجال التقني",
-      "يبقى لاعب كرة مشهور",
-      "يفتح مطعم خاص",
-      "يسافر ويعيش بره"
-    ],
-    answer:0,
-    explanation:"عمار نفسه يحقق نجاح كبير في المجال التقني ويبني مستقبل مميز."
-  }
+/* أسئلة عمار - كما هي */
+const quizQuestions=[
+{
+question:"إيه المجال اللي عمار نفسه يشتغل فيه؟",
+options:["Web Developer","Bug Bounty Hunter","UI/UX Designer","Game Developer"],
+answer:1,
+explanation:"عمار نفسه يبقى Bug Bounty Hunter ويكتشف الثغرات الأمنية."
+},
+{
+question:"إيه الكلية اللي عمار نفسه يدخلها مستقبلًا؟",
+options:["كلية الطب","كلية الهندسة","حاسبات ومعلومات – ذكاء اصطناعي","كلية التجارة"],
+answer:2,
+explanation:"عمار طموحه يدخل حاسبات ومعلومات ويتجه لمجال الذكاء الاصطناعي."
+},
+{
+question:"إيه الحاجة اللي عمار نفسه يحققها في المستقبل؟",
+options:["يبقى Bug Bounty Hunter محترف وينجح في المجال التقني","يبقى لاعب كرة مشهور","يفتح مطعم خاص","يسافر ويعيش بره"],
+answer:0,
+explanation:"عمار نفسه يحقق نجاح كبير في المجال التقني ويبني مستقبل مميز."
+}
 ];
 
-let currentQuestion = 0;
-let quizScore = 0;
-let answered = false;
+let currentQuestion=0;
+let quizScore=0;
+let answered=false;
 
-function showQuizQuestion() {
-  const q = quizQuestions[currentQuestion];
-
-  document.getElementById("quiz-progress").textContent =
-    `السؤال ${currentQuestion + 1} من ${quizQuestions.length}`;
-
-  document.getElementById("quiz-question").textContent = q.question;
-
-  const optionsBox = document.getElementById("quiz-options");
-  optionsBox.innerHTML = "";
-
-  document.getElementById("quiz-feedback").hidden = true;
-  document.getElementById("quiz-next").hidden = true;
-
-  answered = false;
-
-  q.options.forEach((option,index) => {
-    const button = document.createElement("button");
-    button.className = "quiz-option";
-    button.textContent = option;
-    button.onclick = () => checkQuizAnswer(index,button);
-    optionsBox.appendChild(button);
-  });
+function showQuizQuestion(){
+const q=quizQuestions[currentQuestion];
+document.getElementById("quiz-progress").textContent=`السؤال ${currentQuestion+1} من ${quizQuestions.length}`;
+document.getElementById("quiz-question").textContent=q.question;
+const optionsBox=document.getElementById("quiz-options");
+optionsBox.innerHTML="";
+document.getElementById("quiz-feedback").hidden=true;
+document.getElementById("quiz-next").hidden=true;
+answered=false;
+q.options.forEach((option,index)=>{
+const button=document.createElement("button");
+button.className="quiz-option";
+button.textContent=option;
+button.onclick=()=>checkQuizAnswer(index,button);
+optionsBox.appendChild(button);
+});
 }
 
-function checkQuizAnswer(index,selectedButton) {
-  if (answered) return;
-
-  answered = true;
-
-  const q = quizQuestions[currentQuestion];
-  const buttons = document.querySelectorAll("#quiz-options .quiz-option");
-
-  buttons.forEach((button,i) => {
-    button.disabled = true;
-    if (i === q.answer) button.classList.add("correct");
-  });
-
-  const feedback = document.getElementById("quiz-feedback");
-
-  if (index === q.answer) {
-    quizScore++;
-    feedback.textContent = "إجابة صحيحة يا شوشو! ❤️ " + q.explanation;
-  } else {
-    selectedButton.classList.add("wrong");
-    feedback.textContent =
-      "للأسف إجابة غلط! الإجابة الصحيحة هي: " +
-      q.options[q.answer] + ". " + q.explanation;
-  }
-
-  feedback.hidden = false;
-
-  const nextButton = document.getElementById("quiz-next");
-  nextButton.textContent =
-    currentQuestion === quizQuestions.length - 1
-      ? "عرض النتيجة ❤️"
-      : "السؤال التالي";
-
-  nextButton.hidden = false;
+function checkQuizAnswer(index,selectedButton){
+if(answered)return;
+answered=true;
+const q=quizQuestions[currentQuestion];
+const buttons=document.querySelectorAll("#quiz-options .quiz-option");
+buttons.forEach((button,i)=>{
+button.disabled=true;
+if(i===q.answer)button.classList.add("correct");
+});
+const feedback=document.getElementById("quiz-feedback");
+if(index===q.answer){
+quizScore++;
+feedback.textContent="إجابة صحيحة يا شوشو! ❤️ "+q.explanation;
+}else{
+selectedButton.classList.add("wrong");
+feedback.textContent="للأسف إجابة غلط! الإجابة الصحيحة هي: "+q.options[q.answer]+". "+q.explanation;
+}
+feedback.hidden=false;
+const nextButton=document.getElementById("quiz-next");
+nextButton.textContent=currentQuestion===quizQuestions.length-1?"عرض النتيجة ❤️":"السؤال التالي";
+nextButton.hidden=false;
 }
 
-function nextQuizQuestion() {
-  if (!answered) return;
-
-  currentQuestion++;
-
-  if (currentQuestion < quizQuestions.length) {
-    showQuizQuestion();
-  } else {
-    showQuizResult();
-  }
+function nextQuizQuestion(){
+if(!answered)return;
+currentQuestion++;
+if(currentQuestion<quizQuestions.length)showQuizQuestion();
+else showQuizResult();
 }
 
-function showQuizResult() {
-  document.getElementById("quiz-box").hidden = true;
-  document.getElementById("quiz-result").hidden = false;
-
-  document.getElementById("quiz-score").textContent =
-    `${quizScore} / ${quizQuestions.length}`;
-
-  let message = "";
-
-  if (quizScore === 3) {
-    message = "ما شاء الله! شوشو عارفة عمار كويس جدًا! ❤️";
-  } else if (quizScore === 2) {
-    message = "شطورة يا شوشو! عرفتي عنه حاجات كتير. 💗";
-  } else if (quizScore === 1) {
-    message = "بداية حلوة، لسه فيه حاجات تعرفيها عن عمار. ❤️";
-  } else {
-    message = "واضح إننا محتاجين نعرفك على عمار أكتر! 😂";
-  }
-
-  document.getElementById("quiz-result-message").textContent = message;
+function showQuizResult(){
+document.getElementById("quiz-box").hidden=true;
+document.getElementById("quiz-result").hidden=false;
+document.getElementById("quiz-score").textContent=`${quizScore} / ${quizQuestions.length}`;
+let message="";
+if(quizScore===3)message="ما شاء الله! شوشو عارفة عمار كويس جدًا! ❤️";
+else if(quizScore===2)message="شطورة يا شوشو! عرفتي عنه حاجات كتير. 💗";
+else if(quizScore===1)message="بداية حلوة، لسه فيه حاجات تعرفيها عن عمار. ❤️";
+else message="واضح إننا محتاجين نعرفك على عمار أكتر! 😂";
+document.getElementById("quiz-result-message").textContent=message;
 }
 
-function restartQuiz() {
-  currentQuestion = 0;
-  quizScore = 0;
-  answered = false;
-
-  document.getElementById("quiz-box").hidden = false;
-  document.getElementById("quiz-result").hidden = true;
-
-  showQuizQuestion();
+function restartQuiz(){
+currentQuestion=0;quizScore=0;answered=false;
+document.getElementById("quiz-box").hidden=false;
+document.getElementById("quiz-result").hidden=true;
+showQuizQuestion();
 }
 
 /* لعبة الصناديق العشرة */
-let winningBox = 0;
-let openedBoxes = 0;
-let gameFinished = false;
+let winningBox=0;
+let openedBoxes=0;
+let gameFinished=false;
 
 function resetBoxes(){
-  winningBox = Math.floor(Math.random() * 10);
-  openedBoxes = 0;
-  gameFinished = false;
-
-  const grid = document.getElementById("boxes-grid");
-  const feedback = document.getElementById("box-feedback");
-
-  grid.innerHTML = "";
-  feedback.textContent = "يلا اختاري أول صندوق! 👀";
-
-  document.getElementById("box-reset").hidden = true;
-
-  for(let i = 0; i < 10; i++){
-    const box = document.createElement("button");
-
-    box.className = "gift-box";
-    box.textContent = "🎁";
-    box.setAttribute("aria-label",`الصندوق رقم ${i + 1}`);
-
-    box.onclick = () => openGiftBox(i,box);
-
-    grid.appendChild(box);
-  }
+winningBox=Math.floor(Math.random()*10);
+openedBoxes=0;
+gameFinished=false;
+const grid=document.getElementById("boxes-grid");
+const feedback=document.getElementById("box-feedback");
+grid.innerHTML="";
+feedback.textContent="يلا اختاري أول صندوق! 👀";
+document.getElementById("box-reset").hidden=true;
+for(let i=0;i<10;i++){
+const box=document.createElement("button");
+box.className="gift-box";
+box.textContent="🎁";
+box.setAttribute("aria-label",`الصندوق رقم ${i+1}`);
+box.onclick=()=>openGiftBox(i,box);
+grid.appendChild(box);
+}
 }
 
 function openGiftBox(index,button){
-  if(gameFinished || button.disabled) return;
-
-  button.disabled = true;
-  button.classList.add("opened");
-  openedBoxes++;
-
-  if(index === winningBox){
-    gameFinished = true;
-    button.textContent = "💝";
-
-    document.getElementById("box-feedback").innerHTML = `
-      <div class="box-final">
-        أخييرًا وصلتي 😂❤️
-        <br>
-        مستنيه حاجة؟
-        <br>
-        لا لا دا بس فعالية كدا على الضيق 😂
-      </div>
-    `;
-
-    document.querySelectorAll(".gift-box").forEach(box => {
-      box.disabled = true;
-    });
-
-    document.getElementById("box-reset").hidden = false;
-
-    for(let i = 0; i < 18; i++){
-      setTimeout(makeSparkle,i * 70);
-    }
-
-  }else{
-    button.textContent = "💗";
-
-    document.getElementById("box-feedback").textContent =
-      "لسه المفاجأة مستخبية.. جربي صندوق تاني 😂❤️";
-
-    if(openedBoxes === 9){
-      document.getElementById("box-feedback").textContent =
-        "فاضل صندوق واحد بس! 👀";
-    }
-  }
+if(gameFinished||button.disabled)return;
+button.disabled=true;
+button.classList.add("opened");
+openedBoxes++;
+if(index===winningBox){
+gameFinished=true;
+button.textContent="💝";
+const feedback=document.getElementById("box-feedback");
+feedback.textContent="أخييرًا وصلتي 😂❤️ مستنيه حاجة؟ لا لا دا بس فعالية كدا على الضيق 😂";
+feedback.classList.add("box-final");
+document.querySelectorAll(".gift-box").forEach(box=>box.disabled=true);
+document.getElementById("box-reset").hidden=false;
+for(let i=0;i<18;i++)setTimeout(makeSparkle,i*70);
+}else{
+button.textContent="💗";
+document.getElementById("box-feedback").textContent=openedBoxes===9?"فاضل صندوق واحد بس! 👀":"لسه المفاجأة مستخبية.. جربي صندوق تاني 😂❤️";
+}
 }
 
 /* أمنية في نجمة */
-const starWishes = [
-  "يا رب أشوفك دايمًا مبسوطة، وكل حاجة نفسك فيها تبقى حقيقة. ❤️",
-  "أمنيتي إن الأيام الجاية تكون مليانة فرحة وراحة لقلبك. 🤍",
-  "يا رب يفضل بينا الود والتفاهم، ونكون دايمًا سند لبعض. ❤️",
-  "أتمنى في يوم نحقق أحلامنا ونبص لورا ونفتكر إننا وصلنا سوا. 🏡",
-  "يا رب يحفظك من كل زعل، ويكتبلك أجمل نصيب وأحلى أيام. ✨",
-  "وأمنيتي الأخيرة؟ إن ربنا يجمعنا على خير ويكتب لنا اللي فيه الخير. ❤️"
+const starWishes=[
+"يا رب أشوفك دايمًا مبسوطة، وكل حاجة نفسك فيها تبقى حقيقة. ❤️",
+"أمنيتي إن الأيام الجاية تكون مليانة فرحة وراحة لقلبك. 🤍",
+"يا رب يفضل بينا الود والتفاهم، ونكون دايمًا سند لبعض. ❤️",
+"أتمنى في يوم نحقق أحلامنا ونبص لورا ونفتكر إننا وصلنا سوا. 🏡",
+"يا رب يحفظك من كل زعل، ويكتبلك أجمل نصيب وأحلى أيام. ✨",
+"وأمنيتي الأخيرة؟ إن ربنا يجمعنا على خير ويكتب لنا اللي فيه الخير. ❤️"
 ];
 
-function chooseStar(index) {
-  const result = document.getElementById("wishResult");
-  const stars = document.querySelectorAll(".wish-star");
-
-  stars.forEach(star => star.classList.remove("selected"));
-  stars[index].classList.add("selected");
-
-  result.classList.remove("show");
-  result.style.opacity = "0";
-
-  setTimeout(() => {
-    result.textContent = starWishes[index];
-    result.style.opacity = "1";
-    result.classList.add("show");
-
-    for(let i = 0; i < 5; i++){
-      setTimeout(makeSparkle,i * 100);
-    }
-  },300);
+function chooseStar(index){
+const result=document.getElementById("wishResult");
+const stars=document.querySelectorAll(".wish-star");
+stars.forEach(star=>star.classList.remove("selected"));
+stars[index].classList.add("selected");
+result.classList.remove("show");
+result.style.opacity="0";
+setTimeout(()=>{
+result.textContent=starWishes[index];
+result.style.opacity="1";
+result.classList.add("show");
+for(let i=0;i<5;i++)setTimeout(makeSparkle,i*100);
+},300);
 }
+
+/* رحلة البحث عن الكنز */
+const treasureStages=[
+{
+question:"المرحلة الأولى 🧩: شيء كلما أخذت منه كبر، فما هو؟",
+answers:["الحفرة"],
+success:"إجابة صحيحة! 👏 أول خطوة في الرحلة تمت."
+},
+{
+question:"المرحلة الثانية 🔤: رتبي الحروف دي عشان تكوني كلمة: (ب – ح – أ)",
+answers:["احب"],
+success:"برافو يا شوشو! ❤️ عرفتي ترتبي الحروف."
+},
+{
+question:"المرحلة الثالثة ❤️: إيه من أكبر الحاجات اللي عمار نفسه يحققها في حياته؟ اكتبي إجابتك.",
+answers:[],
+special:true,
+success:"إجابة صحيحة! ❤️ دي فعلًا من أهم أمنيات عمار: إنه يتزوجك ويبني معاكي بيت ويحقق أحلامه."
+},
+{
+question:"المرحلة الرابعة 🔐: عندك شفرة سرية! الرقم 7 معناه ح، والرقم 2 معناه ب. فكّي الرمز ده: 7-2",
+answers:["حب"],
+success:"ممتاز! فكّيتي الشفرة السرية بنجاح 🔐"
+},
+{
+question:"المرحلة الخامسة والأخيرة 💗: شيء لا يُشترى بالمال، ويكبر بالاهتمام والمواقف والصدق، فما هو؟",
+answers:["الحب"],
+success:"وصلتي لآخر مرحلة! ❤️ إجابة صحيحة، الكنز بقى قريب جدًا."
+}
+];
+
+let treasureIndex=0;
+let treasureAnswered=false;
+
+function normalizeTreasureAnswer(value){
+return value.trim().toLowerCase()
+.replace(/[أإآ]/g,"ا")
+.replace(/[ًٌٍَُِّْـ]/g,"")
+.replace(/[؟?!.,،]/g,"")
+.replace(/\s+/g," ");
+}
+
+function isTreasureAnswerCorrect(value){
+const answer=normalizeTreasureAnswer(value);
+const stage=treasureStages[treasureIndex];
+
+if(stage.special){
+const marriageWords=["يتزوجني","الزواج مني","يتزوج شوشو","الزواج من شوشو","يتجوزني","يتجوز شوشو","جوازنا","نتجوز","اتجوز شوشو","اتزوج شوشو","يبني بيت معايا","يتجوزني ويبني بيت معايا","يتزوجني ويبني معايا بيت"];
+const technicalWords=["bug bounty","bug bounty hunter","المجال التقني","المجال التكنولوجي","الامن السيبراني","الامن المعلوماتي"];
+const hasMarriage=marriageWords.some(word=>answer.includes(normalizeTreasureAnswer(word)));
+const hasTechnical=technicalWords.some(word=>answer.includes(normalizeTreasureAnswer(word)));
+return hasMarriage||hasTechnical;
+}
+
+return stage.answers.some(item=>answer===normalizeTreasureAnswer(item));
+}
+
+function showTreasureStage(){
+const stage=treasureStages[treasureIndex];
+document.getElementById("treasure-stage").textContent=`المرحلة ${treasureIndex+1} من ${treasureStages.length}`;
+document.getElementById("treasure-fill").style.width=((treasureIndex+1)/treasureStages.length*100)+"%";
+document.getElementById("treasure-question").textContent=stage.question;
+document.getElementById("treasure-input").value="";
+document.getElementById("treasure-feedback").textContent="خدي وقتك وفكري كويس! ❤️";
+document.getElementById("treasure-check").hidden=false;
+document.getElementById("treasure-next").hidden=true;
+document.getElementById("treasure-input").disabled=false;
+treasureAnswered=false;
+}
+
+function checkTreasureAnswer(){
+if(treasureAnswered)return;
+const input=document.getElementById("treasure-input");
+const value=input.value;
+const feedback=document.getElementById("treasure-feedback");
+
+if(!value.trim()){
+feedback.textContent="اكتبي إجابتك الأول يا شوشو ❤️";
+input.focus();
+return;
+}
+
+if(isTreasureAnswerCorrect(value)){
+treasureAnswered=true;
+input.disabled=true;
+feedback.textContent=treasureStages[treasureIndex].success;
+document.getElementById("treasure-check").hidden=true;
+document.getElementById("treasure-next").hidden=false;
+document.getElementById("treasure-next").textContent=treasureIndex===treasureStages.length-1?"اكتشاف الكنز 🏆":"المرحلة التالية ❤️";
+for(let i=0;i<5;i++)setTimeout(makeSparkle,i*100);
+}else{
+feedback.textContent="مش دي الإجابة المطلوبة، حاولي تاني يا شوشو! 🤍";
+input.value="";
+input.focus();
+}
+}
+
+function nextTreasureStage(){
+if(!treasureAnswered)return;
+
+if(treasureIndex<treasureStages.length-1){
+treasureIndex++;
+showTreasureStage();
+}else{
+document.getElementById("treasure-game").hidden=true;
+document.getElementById("treasure-final").hidden=false;
+for(let i=0;i<25;i++)setTimeout(makeSparkle,i*80);
+}
+}
+
+function restartTreasure(){
+treasureIndex=0;
+treasureAnswered=false;
+document.getElementById("treasure-game").hidden=false;
+document.getElementById("treasure-final").hidden=true;
+showTreasureStage();
+}
+
+/* الضغط على Enter للإجابة أو الانتقال */
+document.getElementById("treasure-input").addEventListener("keydown",function(event){
+if(event.key==="Enter"){
+event.preventDefault();
+if(treasureAnswered)nextTreasureStage();
+else checkTreasureAnswer();
+}
+});
 
 /* تجهيز الألعاب */
 resetBoxes();
 showQuizQuestion();
+showTreasureStage();
 </script>
 </body>
 </html>
